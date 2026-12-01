@@ -18,14 +18,16 @@ public class ModArmorMaterials {
     public static final ResourceKey<? extends Registry<EquipmentAsset>> ROOT_ID = ResourceKey.createRegistryKey(Identifier.withDefaultNamespace("equipment_asset"));
     public static final ResourceKey<EquipmentAsset> ROSE_GOLD = ResourceKey.create(ROOT_ID, Identifier.fromNamespaceAndPath(rosegoldequipment.MOD_ID, "rose_gold"));
 
-    public static final ArmorMaterial ROSE_GOLD_ARMOR_MATERIAL = new ArmorMaterial(RgeConfig.armorDurabilityMultiplier(),   // 20 (33 with diamond_durability)
+    public static final ArmorMaterial ROSE_GOLD_ARMOR_MATERIAL = new ArmorMaterial(RgeConfig.armorDurabilityMultiplier(),   // 20 (33 with rose_diamonds)
            
             Util.make(new EnumMap<>(ArmorType.class), attribute -> {
-                attribute.put(ArmorType.BOOTS, 2);
-                attribute.put(ArmorType.LEGGINGS, 5);
-                attribute.put(ArmorType.CHESTPLATE, 7);
-                attribute.put(ArmorType.HELMET, 3);
-                attribute.put(ArmorType.BODY, 4);
+                // 3/7/5/2 armor; diamond's 3/8/6/3 with the rose_diamonds setting
+                int[] points = RgeConfig.armorPoints();
+                attribute.put(ArmorType.HELMET, points[0]);
+                attribute.put(ArmorType.CHESTPLATE, points[1]);
+                attribute.put(ArmorType.LEGGINGS, points[2]);
+                attribute.put(ArmorType.BOOTS, points[3]);
+                attribute.put(ArmorType.BODY, points[4]);
             }), 45, SoundEvents.ARMOR_EQUIP_GOLD,
-            0, 0, ModTags.Items.ROSE_GOLD_REPAIRABLE, ROSE_GOLD);
+            RgeConfig.armorToughness(), 0, ModTags.Items.ROSE_GOLD_REPAIRABLE, ROSE_GOLD);   // toughness 0 (2 with rose_diamonds)
 }
