@@ -17,8 +17,12 @@ public final class RgeConfig {
 
     /** Rose golden sword attack damage, as shown in its tooltip (iron 6, diamond 7, netherite 8). */
     public static double swordAttackDamage = DEFAULT_SWORD_ATTACK_DAMAGE;
-    /** Give rose gold tools and armor diamond durability (tools 1561 instead of 466, armor x33 instead of x20). */
-    public static boolean diamondDurability = false;
+    /**
+     * "Rose diamonds": rose gold tools and armor get diamond durability (tools 1561 instead of 466,
+     * armor x33 instead of x20) and the armor gets diamond protection (3/8/6/3 armor, 2 toughness
+     * per piece instead of 3/7/5/2 and 0). Mining level, speed and damage don't change.
+     */
+    public static boolean roseDiamonds = false;
     /** Rose gold foods give their potion effects (off = they only fill hunger). */
     public static boolean foodEffects = true;
 
@@ -33,11 +37,21 @@ public final class RgeConfig {
     }
 
     public static int toolDurability() {
-        return diamondDurability ? 1561 : 466;
+        return roseDiamonds ? 1561 : 466;
     }
 
     /** Armor durability = this x 11 (helmet), 16 (chestplate), 15 (leggings), 13 (boots). */
     public static int armorDurabilityMultiplier() {
-        return diamondDurability ? 33 : 20;
+        return roseDiamonds ? 33 : 20;
+    }
+
+    /** Armor points per piece: helmet, chestplate, leggings, boots, body (animal armor). */
+    public static int[] armorPoints() {
+        return roseDiamonds ? new int[]{3, 8, 6, 3, 11} : new int[]{3, 7, 5, 2, 4};
+    }
+
+    /** Armor toughness per piece. */
+    public static float armorToughness() {
+        return roseDiamonds ? 2.0f : 0.0f;
     }
 }
