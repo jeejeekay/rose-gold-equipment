@@ -25,10 +25,10 @@ public final class ClothConfigScreen {
                 .setSaveConsumer(value -> RgeConfig.swordAttackDamage = value)
                 .requireRestart()
                 .build());
-        general.addEntry(entries.startBooleanToggle(Component.translatable("rosegoldequipment.configuration.diamond_durability"), RgeConfig.diamondDurability)
+        general.addEntry(entries.startBooleanToggle(Component.translatable("rosegoldequipment.configuration.rose_diamonds"), RgeConfig.roseDiamonds)
                 .setDefaultValue(false)
-                .setTooltip(Component.translatable("rosegoldequipment.configuration.diamond_durability.tooltip"))
-                .setSaveConsumer(value -> RgeConfig.diamondDurability = value)
+                .setTooltip(Component.translatable("rosegoldequipment.configuration.rose_diamonds.tooltip"))
+                .setSaveConsumer(value -> RgeConfig.roseDiamonds = value)
                 .requireRestart()
                 .build());
         general.addEntry(entries.startBooleanToggle(Component.translatable("rosegoldequipment.configuration.food_effects"), RgeConfig.foodEffects)

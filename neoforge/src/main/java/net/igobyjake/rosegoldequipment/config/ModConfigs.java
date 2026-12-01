@@ -13,7 +13,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class ModConfigs {
     public static final ModConfigSpec STARTUP_SPEC;
     private static final ModConfigSpec.DoubleValue SWORD_ATTACK_DAMAGE;
-    private static final ModConfigSpec.BooleanValue DIAMOND_DURABILITY;
+    private static final ModConfigSpec.BooleanValue ROSE_DIAMONDS;
     private static final ModConfigSpec.BooleanValue FOOD_EFFECTS;
 
     static {
@@ -25,10 +25,11 @@ public final class ModConfigs {
                 .translation("rosegoldequipment.configuration.sword_attack_damage")
                 .defineInRange("sword_attack_damage", RgeConfig.DEFAULT_SWORD_ATTACK_DAMAGE,
                         RgeConfig.MIN_SWORD_ATTACK_DAMAGE, RgeConfig.MAX_SWORD_ATTACK_DAMAGE);
-        DIAMOND_DURABILITY = builder
-                .comment("Give rose gold tools and armor diamond durability (tools 1561 uses instead of 466).")
-                .translation("rosegoldequipment.configuration.diamond_durability")
-                .define("diamond_durability", false);
+        ROSE_DIAMONDS = builder
+                .comment("Rose diamonds: rose gold tools and armor last as long as diamond (tools 1561 uses instead of 466),",
+                        "and the armor protects like diamond (3/8/6/3 armor and 2 toughness per piece instead of 3/7/5/2 and 0).")
+                .translation("rosegoldequipment.configuration.rose_diamonds")
+                .define("rose_diamonds", false);
         FOOD_EFFECTS = builder
                 .comment("Rose gold foods give their potion effects. Off = they only fill hunger.")
                 .translation("rosegoldequipment.configuration.food_effects")
@@ -43,7 +44,7 @@ public final class ModConfigs {
         container.registerConfig(ModConfig.Type.STARTUP, STARTUP_SPEC);
         try {
             RgeConfig.swordAttackDamage = SWORD_ATTACK_DAMAGE.get();
-            RgeConfig.diamondDurability = DIAMOND_DURABILITY.get();
+            RgeConfig.roseDiamonds = ROSE_DIAMONDS.get();
             RgeConfig.foodEffects = FOOD_EFFECTS.get();
         } catch (IllegalStateException e) {
             rosegoldequipment.LOGGER.warn("Couldn't read the Rose Gold Equipment config, using defaults", e);

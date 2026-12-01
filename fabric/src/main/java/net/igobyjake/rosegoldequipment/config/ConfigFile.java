@@ -29,7 +29,11 @@ public final class ConfigFile {
                     RgeConfig.swordAttackDamage = Math.max(RgeConfig.MIN_SWORD_ATTACK_DAMAGE,
                             Math.min(RgeConfig.MAX_SWORD_ATTACK_DAMAGE, json.get("sword_attack_damage").getAsDouble()));
                 }
-                if (json.has("diamond_durability")) RgeConfig.diamondDurability = json.get("diamond_durability").getAsBoolean();
+                if (json.has("rose_diamonds")) {
+                    RgeConfig.roseDiamonds = json.get("rose_diamonds").getAsBoolean();
+                } else if (json.has("diamond_durability")) {   // the old name of this setting (before 1.11.0)
+                    RgeConfig.roseDiamonds = json.get("diamond_durability").getAsBoolean();
+                }
                 if (json.has("food_effects")) RgeConfig.foodEffects = json.get("food_effects").getAsBoolean();
             }
         } catch (Exception e) {
@@ -42,7 +46,7 @@ public final class ConfigFile {
         JsonObject json = new JsonObject();
         json.addProperty("_comment", "Rose Gold Equipment settings. Restart Minecraft after changing them; use the same values on a server and its players.");
         json.addProperty("sword_attack_damage", RgeConfig.swordAttackDamage);
-        json.addProperty("diamond_durability", RgeConfig.diamondDurability);
+        json.addProperty("rose_diamonds", RgeConfig.roseDiamonds);
         json.addProperty("food_effects", RgeConfig.foodEffects);
         try {
             Files.createDirectories(PATH.getParent());
