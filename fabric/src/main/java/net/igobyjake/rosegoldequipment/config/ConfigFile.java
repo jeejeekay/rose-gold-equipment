@@ -25,9 +25,9 @@ public final class ConfigFile {
         try {
             if (Files.exists(PATH)) {
                 JsonObject json = JsonParser.parseString(Files.readString(PATH)).getAsJsonObject();
-                if (json.has("sword_attack_damage")) {
-                    RgeConfig.swordAttackDamage = Math.max(RgeConfig.MIN_SWORD_ATTACK_DAMAGE,
-                            Math.min(RgeConfig.MAX_SWORD_ATTACK_DAMAGE, json.get("sword_attack_damage").getAsDouble()));
+                if (json.has("bonus_attack_damage")) {
+                    RgeConfig.bonusAttackDamage = Math.max(RgeConfig.MIN_BONUS_ATTACK_DAMAGE,
+                            Math.min(RgeConfig.MAX_BONUS_ATTACK_DAMAGE, json.get("bonus_attack_damage").getAsDouble()));
                 }
                 if (json.has("rose_diamonds")) {
                     RgeConfig.roseDiamonds = json.get("rose_diamonds").getAsBoolean();
@@ -44,10 +44,13 @@ public final class ConfigFile {
 
     public static void save() {
         JsonObject json = new JsonObject();
-        json.addProperty("_comment", "Rose Gold Equipment settings. Restart Minecraft after changing them; use the same values on a server and its players.");
-        json.addProperty("sword_attack_damage", RgeConfig.swordAttackDamage);
-        json.addProperty("rose_diamonds", RgeConfig.roseDiamonds);
+        json.addProperty("_comment", "Rose Gold Equipment Config. Restart Minecraft after changing it.");
+        json.addProperty("_bonus_attack_damage", "Bonus Attack damage of the rose golden tools. Default: 0.0, range 0.0 ~ 50.0");
+        json.addProperty("bonus_attack_damage", RgeConfig.bonusAttackDamage);
+        json.addProperty("_food_effects", "Rose gold foods give their potion effects. Off = they only fill hunger.");
         json.addProperty("food_effects", RgeConfig.foodEffects);
+        json.addProperty("_rose_diamonds", "Rose diamonds: give rose gold tools and armor diamond durability and stats.");
+        json.addProperty("rose_diamonds", RgeConfig.roseDiamonds);
         try {
             Files.createDirectories(PATH.getParent());
             Files.writeString(PATH, GSON.toJson(json));
