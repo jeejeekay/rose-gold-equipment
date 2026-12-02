@@ -59,4 +59,4 @@
 - Loot tables rewritten in the 26.3 format; blasting cookingtime 100 -> 200
 
 **Status:** builds, datagen matches, all automated GameTests pass (GitHub Actions).
-Next: the 2-minute visual pass in `docs/TESTING.md` (`/function rosegoldequipment:showcase`).
+Next: the 2-minute visual pass in `docs/TESTING.md`.

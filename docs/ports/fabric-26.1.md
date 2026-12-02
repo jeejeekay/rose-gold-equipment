@@ -62,4 +62,4 @@
 - Trim datagen helper: textures are `Material` objects; new `humanoid_baby` armor layer
 
 **Status:** builds, datagen matches, all automated GameTests pass (GitHub Actions).
-Next: the 2-minute visual pass in `docs/TESTING.md` (`/function rosegoldequipment:showcase`).
+Next: the 2-minute visual pass in `docs/TESTING.md`.

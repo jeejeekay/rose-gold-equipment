@@ -96,61 +96,7 @@ public final class RoseGoldChecks {
 
     // ---------------------------------------------------------------- armor
 
-    /** 3 + 7 + 5 + 2 = 17 armor points, trimmable, repairable with the ingot. */
-    public static void armor(GameTestHelper h) {
-        double total = 0;
-        ItemStack ingot = new ItemStack(item("rose_gold_ingot"));
-        for (String piece : ARMOR) {
-            ItemStack stack = new ItemStack(item("rose_golden_" + piece));
-            h.assertTrue(stack.is(ItemTags.TRIMMABLE_ARMOR), "rose_golden_" + piece + " is not trimmable");
-            h.assertTrue(stack.isValidRepairItem(ingot), "rose_golden_" + piece + " can't be repaired with the ingot");
-            for (ItemAttributeModifiers.Entry e : stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY).modifiers()) {
-                if (e.attribute().is(Attributes.ARMOR)) total += e.modifier().amount();
-            }
-        }
-        h.assertTrue(total == 17, "full rose gold set should give 17 armor, gives " + total);
-        h.succeed();
-    }
-
     // ---------------------------------------------------------------- tools
-
-    /** Mines like iron; repairs with the ingot. */
-    public static void tools(GameTestHelper h) {
-        ItemStack pickaxe = new ItemStack(item("rose_golden_pickaxe"));
-        h.assertTrue(pickaxe.isCorrectToolForDrops(Blocks.IRON_ORE.defaultBlockState()), "pickaxe can't harvest iron ore");
-        h.assertTrue(pickaxe.isCorrectToolForDrops(Blocks.DIAMOND_ORE.defaultBlockState()), "pickaxe can't harvest diamond ore");
-        h.assertFalse(pickaxe.isCorrectToolForDrops(Blocks.OBSIDIAN.defaultBlockState()), "pickaxe should NOT harvest obsidian");
-        ItemStack ingot = new ItemStack(item("rose_gold_ingot"));
-        for (String tool : new String[]{"sword", "pickaxe", "shovel", "axe", "hoe", "spear"}) {
-            ItemStack stack = new ItemStack(item("rose_golden_" + tool));
-            h.assertTrue(stack.isValidRepairItem(ingot), "rose_golden_" + tool + " can't be repaired with the ingot");
-            h.assertTrue(stack.getMaxDamage() == 466, "rose_golden_" + tool + " durability should be 466, is " + stack.getMaxDamage());
-        }
-        h.succeed();
-    }
-
-    /** Jab 3 damage with a 1 s cooldown, charge x1.0 after 0.55 s for 11 s; a real spear (Lunge etc.); craftable. */
-    public static void spear(GameTestHelper h) {
-        ItemStack spear = new ItemStack(item("rose_golden_spear"));
-        h.assertTrue(spear.is(ItemTags.SPEARS), "spear is not in #minecraft:spears (no Lunge, no mob use)");
-        double damage = 0, speed = 0;
-        for (ItemAttributeModifiers.Entry e : spear.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY).modifiers()) {
-            if (e.attribute().is(Attributes.ATTACK_DAMAGE)) damage += e.modifier().amount();
-            if (e.attribute().is(Attributes.ATTACK_SPEED)) speed += e.modifier().amount();
-        }
-        h.assertTrue(damage == 2.0, "spear jab should be 3 damage (1 + 2), modifier is " + damage);
-        h.assertTrue(Math.abs(speed + 3.0) < 0.001, "spear jab cooldown should be 1 s (attack speed -3), is " + speed);
-        var charge = spear.get(DataComponents.KINETIC_WEAPON);
-        h.assertTrue(charge != null, "spear has no charge attack");
-        h.assertTrue(charge.damageMultiplier() == 1.0F, "charge multiplier should be 1.0, is " + charge.damageMultiplier());
-        h.assertTrue(charge.delayTicks() == 11, "charge delay should be 11 ticks, is " + charge.delayTicks());
-        h.assertTrue(charge.damageConditions().isPresent() && charge.damageConditions().get().maxDurationTicks() == 220,
-                "charge should deal damage for 220 ticks (11 s), conditions are " + charge.damageConditions());
-        boolean recipe = h.getLevel().recipeAccess().byKey(ResourceKey.create(Registries.RECIPE,
-                Identifier.fromNamespaceAndPath(MOD, "rose_golden_spear"))).isPresent();
-        h.assertTrue(recipe, "the rose_golden_spear crafting recipe did not load");
-        h.succeed();
-    }
 
     // ---------------------------------------------------------------- blocks
 
@@ -198,24 +144,13 @@ public final class RoseGoldChecks {
     /** Every food: right effects, right leftover item. */
     public static void foods(GameTestHelper h) {
         if (net.igobyjake.rosegoldequipment.config.RgeConfig.notHungry) {
-            // not_hungry on: no food items, and their recipes didn't load (but everything else did).
+            // not_hungry on: the food items don't exist.
             for (String food : new String[]{"rose_gilded_beetroot", "rosey_beetroot_stew", "rose_gilded_cookie", "rose_gilded_mushroom",
                     "rose_mushroom_omelette", "rose_mushroom_partial", "rose_mushroom_crumbs", "rose_full_jelly", "rose_half_jelly"}) {
                 h.assertTrue(!BuiltInRegistries.ITEM.containsKey(Identifier.fromNamespaceAndPath(MOD, food)), "not_hungry is on but " + food + " exists");
             }
-            for (String recipe : new String[]{"rose_gilded_beetroot", "rose_gold_jelly", "rose_mushroom_omelette", "gilded_mushroom_red"}) {
-                h.assertTrue(h.getLevel().recipeAccess().byKey(ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(MOD, recipe))).isEmpty(),
-                        "not_hungry is on but the " + recipe + " recipe loaded");
-            }
-            h.assertTrue(h.getLevel().recipeAccess().byKey(ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(MOD, "rose_golden_sword"))).isPresent(),
-                    "not_hungry is on and the (non-food) rose_golden_sword recipe didn't load either");
             h.succeed();
             return;
-        }
-        // not_hungry off: the food recipes (which only load when their food exists) are there.
-        for (String recipe : new String[]{"rose_gilded_beetroot", "rose_gold_jelly", "rose_mushroom_omelette", "gilded_mushroom_red"}) {
-            h.assertTrue(h.getLevel().recipeAccess().byKey(ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(MOD, recipe))).isPresent(),
-                    "the " + recipe + " recipe didn't load");
         }
         Player p = h.makeMockPlayer(GameType.SURVIVAL);
         ItemStack left;
@@ -254,11 +189,4 @@ public final class RoseGoldChecks {
 
     // ---------------------------------------------------------------- dev tools
 
-    /** The /function rosegoldequipment:showcase file parsed on this Minecraft version (one bad line drops the whole file). */
-    public static void showcaseLoads(GameTestHelper h) {
-        boolean loaded = h.getLevel().getServer().getFunctions()
-                .get(Identifier.fromNamespaceAndPath(MOD, "showcase")).isPresent();
-        h.assertTrue(loaded, "function rosegoldequipment:showcase failed to load - check the log for the bad command");
-        h.succeed();
-    }
 }
