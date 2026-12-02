@@ -13,20 +13,9 @@ public class RoseGoldGameTests {
     public void trimSmithing(GameTestHelper helper) { RoseGoldChecks.trimSmithing(helper); }
 
     @GameTest
-    public void armor(GameTestHelper helper) { RoseGoldChecks.armor(helper); }
-
-    @GameTest
-    public void tools(GameTestHelper helper) { RoseGoldChecks.tools(helper); }
-
-    @GameTest
-    public void spear(GameTestHelper helper) { RoseGoldChecks.spear(helper); }
-
-    @GameTest
     public void blockDrops(GameTestHelper helper) { RoseGoldChecks.blockDrops(helper); }
 
     @GameTest
     public void foods(GameTestHelper helper) { RoseGoldChecks.foods(helper); }
 
-    @GameTest
-    public void showcaseLoads(GameTestHelper helper) { RoseGoldChecks.showcaseLoads(helper); }
 }

@@ -73,6 +73,16 @@ jobs:
           fi
           sed -i -E 's/(not_hungry"?[[:space:]]*[=:][[:space:]]*)true/\1false/' "$f"
 
+      - name: Tests are not in the release jar
+        run: |
+          for j in build/libs/*.jar; do
+            case "$j" in *-sources.jar|*-dev.jar|*-javadoc.jar) continue;; esac
+            if unzip -l "$j" | grep -iE 'gametest|test_instance|rosegoldequipment-test'; then
+              echo "::error::$j contains test files"; exit 1
+            fi
+            echo "$j: no test files"
+          done
+
       - name: Upload jars
         if: always()
         uses: actions/upload-artifact@v4
