@@ -197,6 +197,21 @@ public final class RoseGoldChecks {
 
     /** Every food: right effects, right leftover item. */
     public static void foods(GameTestHelper h) {
+        if (net.igobyjake.rosegoldequipment.config.RgeConfig.notHungry) {
+            // not_hungry on: no food items, and their recipes didn't load (but everything else did).
+            for (String food : new String[]{"rose_gilded_beetroot", "rosey_beetroot_stew", "rose_gilded_cookie", "rose_gilded_mushroom",
+                    "rose_mushroom_omelette", "rose_mushroom_partial", "rose_mushroom_crumbs", "rose_full_jelly", "rose_half_jelly"}) {
+                h.assertTrue(!BuiltInRegistries.ITEM.containsKey(Identifier.fromNamespaceAndPath(MOD, food)), "not_hungry is on but " + food + " exists");
+            }
+            for (String recipe : new String[]{"rose_gilded_beetroot", "rose_gold_jelly", "rose_mushroom_omelette", "gilded_mushroom_red"}) {
+                h.assertTrue(h.getLevel().recipeAccess().byKey(ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(MOD, recipe))).isEmpty(),
+                        "not_hungry is on but the " + recipe + " recipe loaded");
+            }
+            h.assertTrue(h.getLevel().recipeAccess().byKey(ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(MOD, "rose_golden_sword"))).isPresent(),
+                    "not_hungry is on and the (non-food) rose_golden_sword recipe didn't load either");
+            h.succeed();
+            return;
+        }
         Player p = h.makeMockPlayer(GameType.SURVIVAL);
         ItemStack left;
 
