@@ -313,8 +313,9 @@ def build_resourcepacks(mod, lang):
                 copied += 1
     # Names: only the keys the datapack uses (no blocks, settings screen or creative tab).
     keep = lambda k: k.startswith(("item.", "trim_material.")) and not any(b in k for b in LEFT_OUT)
-    for code in ("en_us", "zh_cn"):
-        with open(os.path.join(mod, "neoforge/src/main/resources/assets", NS, f"lang/{code}.json"), encoding="utf-8") as f:
+    lang_dir = os.path.join(mod, "neoforge/src/main/resources/assets", NS, "lang")
+    for code in sorted(n[:-5] for n in os.listdir(lang_dir) if n.endswith(".json")):   # every language the mod has
+        with open(os.path.join(lang_dir, f"{code}.json"), encoding="utf-8") as f:
             write(os.path.join(OUT_RES, "assets", NS, f"lang/{code}.json"), {k: v for k, v in json.load(f).items() if keep(k)})
 
     fresh(OUT_WOOD)
