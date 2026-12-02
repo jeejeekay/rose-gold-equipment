@@ -188,6 +188,8 @@ def convert_recipe(r, lang):
             return BASE[x.split(":")[1]]
         return x
     r = json.loads(json.dumps(r))
+    for k in [k for k in r if k.endswith("conditions")]:   # mod-loader load conditions (neoforge:/fabric:) mean nothing here
+        del r[k]
     for k in ("ingredient", "base", "addition", "template"):
         if k in r:
             r[k] = ing(r[k])
