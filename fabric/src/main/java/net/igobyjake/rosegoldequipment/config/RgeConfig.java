@@ -11,12 +11,15 @@ package net.igobyjake.rosegoldequipment.config;
  * Vanilla-only (same file on Fabric and NeoForge).
  */
 public final class RgeConfig {
-    public static final double DEFAULT_SWORD_ATTACK_DAMAGE = 6.0;
-    public static final double MIN_SWORD_ATTACK_DAMAGE = 1.0;
-    public static final double MAX_SWORD_ATTACK_DAMAGE = 50.0;
+    public static final double DEFAULT_BONUS_ATTACK_DAMAGE = 0.0;
+    public static final double MIN_BONUS_ATTACK_DAMAGE = 0.0;
+    public static final double MAX_BONUS_ATTACK_DAMAGE = 50.0;
 
-    /** Rose golden sword attack damage, as shown in its tooltip (iron 6, diamond 7, netherite 8). */
-    public static double swordAttackDamage = DEFAULT_SWORD_ATTACK_DAMAGE;
+    /**
+     * Extra attack damage for every rose golden tool (sword, spear jab, pickaxe, shovel, axe, hoe).
+     * 0 = normal (sword 6, like iron). 1 = sword 7 (diamond), 2 = sword 8 (netherite).
+     */
+    public static double bonusAttackDamage = DEFAULT_BONUS_ATTACK_DAMAGE;
     /**
      * "Rose diamonds": rose gold tools and armor get diamond durability (tools 1561 instead of 466,
      * armor x33 instead of x20) and the armor gets diamond protection (3/8/6/3 armor, 2 toughness
@@ -28,12 +31,9 @@ public final class RgeConfig {
 
     private RgeConfig() {}
 
-    /**
-     * The number the sword's registration needs. The tooltip shows 1 (base hand damage) +
-     * the rose gold material bonus (1) + this.
-     */
-    public static float swordBaseDamage() {
-        return (float) (swordAttackDamage - 1.0 - 1.0);
+    /** Added to the rose gold tool materials' attack bonus, so every tool gets it. */
+    public static float bonusAttackDamage() {
+        return (float) bonusAttackDamage;
     }
 
     public static int toolDurability() {

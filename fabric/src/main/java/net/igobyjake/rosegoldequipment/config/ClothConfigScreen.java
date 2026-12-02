@@ -18,23 +18,23 @@ public final class ClothConfigScreen {
         ConfigEntryBuilder entries = builder.entryBuilder();
         ConfigCategory general = builder.getOrCreateCategory(Component.translatable("rosegoldequipment.configuration.section.general"));
 
-        general.addEntry(entries.startDoubleField(Component.translatable("rosegoldequipment.configuration.sword_attack_damage"), RgeConfig.swordAttackDamage)
-                .setDefaultValue(RgeConfig.DEFAULT_SWORD_ATTACK_DAMAGE)
-                .setMin(RgeConfig.MIN_SWORD_ATTACK_DAMAGE).setMax(RgeConfig.MAX_SWORD_ATTACK_DAMAGE)
-                .setTooltip(Component.translatable("rosegoldequipment.configuration.sword_attack_damage.tooltip"))
-                .setSaveConsumer(value -> RgeConfig.swordAttackDamage = value)
-                .requireRestart()
-                .build());
-        general.addEntry(entries.startBooleanToggle(Component.translatable("rosegoldequipment.configuration.rose_diamonds"), RgeConfig.roseDiamonds)
-                .setDefaultValue(false)
-                .setTooltip(Component.translatable("rosegoldequipment.configuration.rose_diamonds.tooltip"))
-                .setSaveConsumer(value -> RgeConfig.roseDiamonds = value)
+        general.addEntry(entries.startDoubleField(Component.translatable("rosegoldequipment.configuration.bonus_attack_damage"), RgeConfig.bonusAttackDamage)
+                .setDefaultValue(RgeConfig.DEFAULT_BONUS_ATTACK_DAMAGE)
+                .setMin(RgeConfig.MIN_BONUS_ATTACK_DAMAGE).setMax(RgeConfig.MAX_BONUS_ATTACK_DAMAGE)
+                .setTooltip(Component.translatable("rosegoldequipment.configuration.bonus_attack_damage.tooltip"))
+                .setSaveConsumer(value -> RgeConfig.bonusAttackDamage = value)
                 .requireRestart()
                 .build());
         general.addEntry(entries.startBooleanToggle(Component.translatable("rosegoldequipment.configuration.food_effects"), RgeConfig.foodEffects)
                 .setDefaultValue(true)
                 .setTooltip(Component.translatable("rosegoldequipment.configuration.food_effects.tooltip"))
                 .setSaveConsumer(value -> RgeConfig.foodEffects = value)
+                .requireRestart()
+                .build());
+        general.addEntry(entries.startBooleanToggle(Component.translatable("rosegoldequipment.configuration.rose_diamonds"), RgeConfig.roseDiamonds)
+                .setDefaultValue(false)
+                .setTooltip(Component.translatable("rosegoldequipment.configuration.rose_diamonds.tooltip"))
+                .setSaveConsumer(value -> RgeConfig.roseDiamonds = value)
                 .requireRestart()
                 .build());
         return builder.build();

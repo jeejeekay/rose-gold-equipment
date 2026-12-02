@@ -32,10 +32,10 @@
   "rosegoldequipment.configuration.section.general": "General",
   "rosegoldequipment.configuration.section.rosegoldequipment.startup.toml": "Rose Gold Equipment Settings",
   "rosegoldequipment.configuration.section.rosegoldequipment.startup.toml.title": "Rose Gold Equipment Settings",
-  "rosegoldequipment.configuration.sword_attack_damage": "Sword Attack Damage",
-  "rosegoldequipment.configuration.sword_attack_damage.tooltip": "Attack damage of the rose golden sword, as shown in its tooltip (iron 6, diamond 7, netherite 8). Needs a restart.",
+  "rosegoldequipment.configuration.bonus_attack_damage": "Bonus Attack Damage",
+  "rosegoldequipment.configuration.bonus_attack_damage.tooltip": "Bonus attack damage of the rose golden tools. Needs a restart.",
   "rosegoldequipment.configuration.rose_diamonds": "Rose Diamonds",
-  "rosegoldequipment.configuration.rose_diamonds.tooltip": "Rose gold tools and armor last as long as diamond (tools 1561 uses instead of 466), and the armor protects like diamond (3/8/6/3 armor and 2 toughness per piece). Needs a restart.",
+  "rosegoldequipment.configuration.rose_diamonds.tooltip": "Give rose gold tools and armor diamond durability and stats. Needs a restart.",
   "rosegoldequipment.configuration.food_effects": "Food Effects",
   "rosegoldequipment.configuration.food_effects.tooltip": "Rose gold foods give their potion effects. Off = they only fill hunger. Needs a restart."
 }
