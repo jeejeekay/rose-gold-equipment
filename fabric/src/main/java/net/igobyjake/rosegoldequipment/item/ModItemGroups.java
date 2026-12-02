@@ -1,5 +1,6 @@
 package net.igobyjake.rosegoldequipment.item;
 
+import net.igobyjake.rosegoldequipment.config.RgeConfig;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.igobyjake.rosegoldequipment.rosegoldequipment;
 import net.igobyjake.rosegoldequipment.block.ModBlocks;
@@ -20,12 +21,14 @@ public class ModItemGroups {
                         output.accept(ModItems.ROSE_GOLD_NUGGET);
                         output.accept(ModItems.RAW_ROSE_GOLD);
 
-                        output.accept(ModItems.ROSE_GILDED_BEETROOT);
-                        output.accept(ModItems.ROSE_GILDED_COOKIE);
-                        output.accept(ModItems.ROSE_GILDED_MUSHROOM);
-                        output.accept(ModItems.ROSEY_BEETROOT_STEW);
-                        output.accept(ModItems.ROSE_MUSHROOM_OMELETTE);
-                        output.accept(ModItems.ROSE_FULL_JELLY);
+                        if (!RgeConfig.notHungry) {   // the not_hungry setting leaves the foods out
+                            output.accept(ModItems.ROSE_GILDED_BEETROOT);
+                            output.accept(ModItems.ROSE_GILDED_COOKIE);
+                            output.accept(ModItems.ROSE_GILDED_MUSHROOM);
+                            output.accept(ModItems.ROSEY_BEETROOT_STEW);
+                            output.accept(ModItems.ROSE_MUSHROOM_OMELETTE);
+                            output.accept(ModItems.ROSE_FULL_JELLY);
+                        }
 
                         output.accept(ModItems.ROSE_GOLDEN_SWORD);
                         output.accept(ModItems.ROSE_GOLDEN_SPEAR);
