@@ -36,6 +36,6 @@
   "rosegoldequipment.configuration.bonus_attack_damage.tooltip": "Bonus attack damage of the rose golden tools. Needs a restart.",
   "rosegoldequipment.configuration.rose_diamonds": "Rose Diamonds",
   "rosegoldequipment.configuration.rose_diamonds.tooltip": "Give rose gold tools and armor diamond durability and stats. Needs a restart.",
-  "rosegoldequipment.configuration.food_effects": "Food Effects",
-  "rosegoldequipment.configuration.food_effects.tooltip": "Rose gold foods give their potion effects. Off = they only fill hunger. Needs a restart."
+  "rosegoldequipment.configuration.not_hungry": "Not Hungry",
+  "rosegoldequipment.configuration.not_hungry.tooltip": "Not Hungry: remove all rose gold foods from the game. Needs a restart."
 }

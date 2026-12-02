@@ -34,7 +34,7 @@ public final class ConfigFile {
                 } else if (json.has("diamond_durability")) {   // the old name of this setting (before 1.11.0)
                     RgeConfig.roseDiamonds = json.get("diamond_durability").getAsBoolean();
                 }
-                if (json.has("food_effects")) RgeConfig.foodEffects = json.get("food_effects").getAsBoolean();
+                if (json.has("not_hungry")) RgeConfig.notHungry = json.get("not_hungry").getAsBoolean();
             }
         } catch (Exception e) {
             rosegoldequipment.LOGGER.warn("Couldn't read " + PATH + ", using defaults", e);
@@ -47,8 +47,8 @@ public final class ConfigFile {
         json.addProperty("_comment", "Rose Gold Equipment Config. Restart Minecraft after changing it.");
         json.addProperty("_bonus_attack_damage", "Bonus Attack damage of the rose golden tools. Default: 0.0, range 0.0 ~ 50.0");
         json.addProperty("bonus_attack_damage", RgeConfig.bonusAttackDamage);
-        json.addProperty("_food_effects", "Rose gold foods give their potion effects. Off = they only fill hunger.");
-        json.addProperty("food_effects", RgeConfig.foodEffects);
+        json.addProperty("_not_hungry", "Not Hungry: set to true to remove all rose gold foods from the game.");
+        json.addProperty("not_hungry", RgeConfig.notHungry);
         json.addProperty("_rose_diamonds", "Rose diamonds: give rose gold tools and armor diamond durability and stats.");
         json.addProperty("rose_diamonds", RgeConfig.roseDiamonds);
         try {
