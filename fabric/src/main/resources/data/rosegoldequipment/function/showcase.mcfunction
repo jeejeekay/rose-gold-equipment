@@ -53,8 +53,7 @@ give @s rosegoldequipment:rose_golden_helmet
 give @s rosegoldequipment:rose_golden_chestplate
 give @s rosegoldequipment:rose_golden_leggings
 give @s rosegoldequipment:rose_golden_boots
-# Foods (missing when the not_hungry setting is on - this line then just reports an unknown loot table)
-loot give @s loot rosegoldequipment:showcase/foods
+# (Foods aren't given here, so this still loads with the not_hungry setting on: take them from the creative tab.)
 give @s minecraft:coast_armor_trim_smithing_template 4
 give @s minecraft:smithing_table
 tellraw @s {"text":"Rose Gold showcase built. Check every armor stand, the baby zombie, the blocks, and your inventory icons.","color":"#FFBBB6"}
