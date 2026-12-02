@@ -57,4 +57,4 @@
 - Tag providers take registry keys: `.add(ModItems.X.get())` -> `.add(ModItems.X.getKey())`
 
 **Status:** builds, datagen matches, all automated GameTests pass (GitHub Actions).
-Next: the 2-minute visual pass in `docs/TESTING.md` (`/function rosegoldequipment:showcase`).
+Next: the 2-minute visual pass in `docs/TESTING.md`.
