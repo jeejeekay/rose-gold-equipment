@@ -1,6 +1,5 @@
 package net.igobyjake.rosegoldequipment.item;
 
-import net.igobyjake.rosegoldequipment.config.RgeConfig;
 import net.igobyjake.rosegoldequipment.rosegoldequipment;
 import net.igobyjake.rosegoldequipment.trim.ModTrimMaterials;
 import net.minecraft.world.item.AxeItem;
@@ -53,7 +52,7 @@ public class ModItems {
 
     // ---- Tools ----
     public static final DeferredItem<Item> ROSE_GOLDEN_SWORD = ITEMS.registerItem("rose_golden_sword",
-            properties -> new Item(properties.sword(ModToolTiers.ROSE_GOLD, RgeConfig.swordBaseDamage(), -2.4F)));
+            properties -> new Item(properties.sword(ModToolTiers.ROSE_GOLD, 4.0F, -2.4F)));
     // Spear numbers, in order: jab cooldown 1.0 s, charge damage x1.0, charge delay 0.55 s,
     // can dismount for 2.75 s (needs speed 10.5), knocks back until 6.75 s (speed 5.1), damages until 11 s (speed 4.6).
     // Sits between the iron and diamond spears.

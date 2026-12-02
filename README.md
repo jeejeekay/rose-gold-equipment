@@ -23,9 +23,9 @@ and use the same values on a server and on every player's game.
 
 | Setting | Default | |
 |---|---|---|
-| Sword attack damage | 6 | as shown in the sword's tooltip (iron 6, diamond 7, netherite 8) |
-| Rose diamonds (`rose_diamonds`) | off | on = diamond durability (tools 1561 uses instead of 466, armor x33 instead of x20) and diamond armor protection (3/8/6/3 armor + 2 toughness per piece instead of 3/7/5/2 + 0). Replaces `diamond_durability` |
-| Food effects | on | off = rose gold foods only fill hunger |
+| Bonus attack damage (`bonus_attack_damage`) | 0 | added to every rose golden tool (sword, spear jab, pickaxe, shovel, axe, hoe). 0 = sword 6 like iron; 1 = 7 (diamond); 2 = 8 (netherite) |
+| Food effects (`food_effects`) | on | off = rose gold foods only fill hunger |
+| Rose diamonds (`rose_diamonds`) | off | on = diamond durability (tools 1561 uses instead of 466, armor x33 instead of x20) and diamond armor protection (3/8/6/3 armor + 2 toughness per piece instead of 3/7/5/2 + 0) |
 
 ## Rose gold spear
 
