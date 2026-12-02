@@ -318,7 +318,8 @@ def build_resourcepacks(mod, lang):
     fresh(OUT_WOOD)
     wood = os.path.join(mod, "neoforge/src/main/resources/resourcepacks/wooden_handles")
     shutil.copytree(os.path.join(wood, "assets"), os.path.join(OUT_WOOD, "assets"))
-    shutil.copyfile(icon, os.path.join(OUT_WOOD, "pack.png"))
+    wood_icon = os.path.join(wood, "pack.png")   # the mod's own icon for this pack (brown-handled pickaxe)
+    shutil.copyfile(wood_icon if os.path.exists(wood_icon) else icon, os.path.join(OUT_WOOD, "pack.png"))
     write(os.path.join(OUT_WOOD, "pack.mcmeta"), {"pack": {
         "description": "Rose gold tools with normal wooden handles. Put it above the Rose Gold Equipment pack.",
         "min_format": RESOURCE_FORMAT, "max_format": RESOURCE_FORMAT}})
