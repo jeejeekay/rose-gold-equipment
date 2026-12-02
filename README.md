@@ -24,7 +24,7 @@ and use the same values on a server and on every player's game.
 | Setting | Default | |
 |---|---|---|
 | Bonus attack damage (`bonus_attack_damage`) | 0 | added to every rose golden tool (sword, spear jab, pickaxe, shovel, axe, hoe). 0 = sword 6 like iron; 1 = 7 (diamond); 2 = 8 (netherite) |
-| Food effects (`food_effects`) | on | off = rose gold foods only fill hunger |
+| Not hungry (`not_hungry`) | off | on = the rose gold foods are left out of the game entirely (no items, recipes or creative tab entries). Use the same value on a server and every player's game, or players can't join. Food items already in a world disappear |
 | Rose diamonds (`rose_diamonds`) | off | on = diamond durability (tools 1561 uses instead of 466, armor x33 instead of x20) and diamond armor protection (3/8/6/3 armor + 2 toughness per piece instead of 3/7/5/2 + 0) |
 
 ## Rose gold spear

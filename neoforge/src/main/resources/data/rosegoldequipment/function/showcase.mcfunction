@@ -53,15 +53,8 @@ give @s rosegoldequipment:rose_golden_helmet
 give @s rosegoldequipment:rose_golden_chestplate
 give @s rosegoldequipment:rose_golden_leggings
 give @s rosegoldequipment:rose_golden_boots
-give @s rosegoldequipment:rose_gilded_beetroot
-give @s rosegoldequipment:rosey_beetroot_stew
-give @s rosegoldequipment:rose_gilded_cookie
-give @s rosegoldequipment:rose_gilded_mushroom
-give @s rosegoldequipment:rose_mushroom_omelette
-give @s rosegoldequipment:rose_mushroom_partial
-give @s rosegoldequipment:rose_mushroom_crumbs
-give @s rosegoldequipment:rose_full_jelly
-give @s rosegoldequipment:rose_half_jelly
+# Foods (missing when the not_hungry setting is on - this line then just reports an unknown loot table)
+loot give @s loot rosegoldequipment:showcase/foods
 give @s minecraft:coast_armor_trim_smithing_template 4
 give @s minecraft:smithing_table
 tellraw @s {"text":"Rose Gold showcase built. Check every armor stand, the baby zombie, the blocks, and your inventory icons.","color":"#FFBBB6"}
