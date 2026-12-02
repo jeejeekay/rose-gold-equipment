@@ -57,6 +57,22 @@ jobs:
           bash ../.github/scripts/gradle-run.sh "${{ matrix.loader }} gametests" $t
           echo "::notice title=${{ matrix.loader }} gametests::$(grep -hoE '[0-9]+ (required )?tests? (passed|failed)[^"]*|All [0-9]+ required tests passed[^"]*' $(find . -name latest.log -not -path './build/tmp/*' 2>/dev/null) 2>/dev/null | head -3 | tr '\n' ' ')"
 
+      - name: GameTests with not_hungry on (foods left out)
+        run: |
+          # The first GameTest run wrote the config file; switch not_hungry on and run again.
+          f=$(find . \( -name 'rosegoldequipment-startup.toml' -o -name 'rosegoldequipment.json' \) -path '*config*' -not -path './build/tmp/*' -not -path './src/*' | head -1)
+          if [ -z "$f" ]; then echo "::error::config file not found after the first GameTest run"; exit 1; fi
+          echo "config: $f"
+          sed -i -E 's/(not_hungry"?[[:space:]]*[=:][[:space:]]*)false/\1true/' "$f"
+          grep -n "not_hungry" "$f"
+          grep -qE 'not_hungry"?[[:space:]]*[=:][[:space:]]*true' "$f" || { echo "::error::couldn't switch not_hungry on"; exit 1; }
+          if [ "${{ matrix.loader }}" = "neoforge" ]; then t=runGameTestServer; else t=runGameTest; fi
+          bash ../.github/scripts/gradle-run.sh "${{ matrix.loader }} gametests (not_hungry)" $t
+          if grep -hiE "Couldn.t parse|Failed to load|Parsing error" $(find . -name latest.log -not -path './build/tmp/*') | grep -i rosegoldequipment; then
+            echo "::error::something failed to load with not_hungry on"; exit 1
+          fi
+          sed -i -E 's/(not_hungry"?[[:space:]]*[=:][[:space:]]*)true/\1false/' "$f"
+
       - name: Upload jars
         if: always()
         uses: actions/upload-artifact@v4
