@@ -212,6 +212,11 @@ public final class RoseGoldChecks {
             h.succeed();
             return;
         }
+        // not_hungry off: the food recipes (which only load when their food exists) are there.
+        for (String recipe : new String[]{"rose_gilded_beetroot", "rose_gold_jelly", "rose_mushroom_omelette", "gilded_mushroom_red"}) {
+            h.assertTrue(h.getLevel().recipeAccess().byKey(ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(MOD, recipe))).isPresent(),
+                    "the " + recipe + " recipe didn't load");
+        }
         Player p = h.makeMockPlayer(GameType.SURVIVAL);
         ItemStack left;
 
