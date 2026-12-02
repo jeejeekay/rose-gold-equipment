@@ -55,8 +55,7 @@ public class ModFoodProperties {
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 300, 0), 1.0F))
             .consumeSeconds(0.8F).build());
 
-    // With the food_effects setting off, foods are eaten normally but give no potion effects.
     private static Consumable effects(Consumable withEffects) {
-        return RgeConfig.foodEffects ? withEffects : Consumables.defaultFood().build();
+        return withEffects;
     }
 }

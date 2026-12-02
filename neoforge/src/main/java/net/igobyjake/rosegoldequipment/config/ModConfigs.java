@@ -13,7 +13,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class ModConfigs {
     public static final ModConfigSpec STARTUP_SPEC;
     private static final ModConfigSpec.DoubleValue BONUS_ATTACK_DAMAGE;
-    private static final ModConfigSpec.BooleanValue FOOD_EFFECTS;
+    private static final ModConfigSpec.BooleanValue NOT_HUNGRY;
     private static final ModConfigSpec.BooleanValue ROSE_DIAMONDS;
 
     static {
@@ -23,10 +23,10 @@ public final class ModConfigs {
                 .translation("rosegoldequipment.configuration.bonus_attack_damage")
                 .defineInRange("bonus_attack_damage", RgeConfig.DEFAULT_BONUS_ATTACK_DAMAGE,
                         RgeConfig.MIN_BONUS_ATTACK_DAMAGE, RgeConfig.MAX_BONUS_ATTACK_DAMAGE);
-        FOOD_EFFECTS = builder
-                .comment("Rose gold foods give their potion effects. Off = they only fill hunger.")
-                .translation("rosegoldequipment.configuration.food_effects")
-                .define("food_effects", true);
+        NOT_HUNGRY = builder
+                .comment("Not Hungry: set to true to remove all rose gold foods from the game.")
+                .translation("rosegoldequipment.configuration.not_hungry")
+                .define("not_hungry", false);
         ROSE_DIAMONDS = builder
                 .comment("Rose diamonds: give rose gold tools and armor diamond durability and stats.")
                 .translation("rosegoldequipment.configuration.rose_diamonds")
@@ -41,7 +41,7 @@ public final class ModConfigs {
         container.registerConfig(ModConfig.Type.STARTUP, STARTUP_SPEC);
         try {
             RgeConfig.bonusAttackDamage = BONUS_ATTACK_DAMAGE.get();
-            RgeConfig.foodEffects = FOOD_EFFECTS.get();
+            RgeConfig.notHungry = NOT_HUNGRY.get();
             RgeConfig.roseDiamonds = ROSE_DIAMONDS.get();
         } catch (IllegalStateException e) {
             rosegoldequipment.LOGGER.warn("Couldn't read the Rose Gold Equipment config, using defaults", e);

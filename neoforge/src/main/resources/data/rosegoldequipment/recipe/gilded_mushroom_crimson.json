@@ -1,10 +1,16 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "rosegoldequipment:rose_gilded_mushroom"
+    }
+  ],
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "group": "rosegoldequipment:rose_gold_ingot",
   "ingredients": [
-"rosegoldequipment:rose_gold_nugget",
-"minecraft:crimson_fungus"
+    "rosegoldequipment:rose_gold_nugget",
+    "minecraft:crimson_fungus"
   ],
   "result": {
     "id": "rosegoldequipment:rose_gilded_mushroom"

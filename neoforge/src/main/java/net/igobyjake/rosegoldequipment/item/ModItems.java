@@ -1,5 +1,6 @@
 package net.igobyjake.rosegoldequipment.item;
 
+import net.igobyjake.rosegoldequipment.config.RgeConfig;
 import net.igobyjake.rosegoldequipment.rosegoldequipment;
 import net.igobyjake.rosegoldequipment.trim.ModTrimMaterials;
 import net.minecraft.world.item.Item;
@@ -11,6 +12,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(rosegoldequipment.MOD_ID);
+    // The foods have their own register, so the not_hungry setting can leave them out of the game entirely.
+    // With not_hungry on, the food fields below exist but are never filled in: don't call .get() on them.
+    public static final DeferredRegister.Items FOODS = DeferredRegister.createItems(rosegoldequipment.MOD_ID);
 
     // trimMaterial(...) is what lets the ingot be used in a smithing table to trim armor.
     public static final DeferredItem<Item> ROSE_GOLD_INGOT = ITEMS.registerItem("rose_gold_ingot",
@@ -19,31 +23,31 @@ public class ModItems {
     public static final DeferredItem<Item> RAW_ROSE_GOLD = ITEMS.registerItem("raw_rose_gold", Item::new);
 
     // ---- Food ----
-    public static final DeferredItem<Item> ROSE_GILDED_BEETROOT = ITEMS.registerItem("rose_gilded_beetroot",
+    public static final DeferredItem<Item> ROSE_GILDED_BEETROOT = FOODS.registerItem("rose_gilded_beetroot",
             properties -> new Item(properties.food(ModFoodProperties.ROSE_GILDED_BEETROOT, ModFoodProperties.ROSE_GILDED_BEETROOT_EFFECT)));
-    public static final DeferredItem<Item> ROSEY_BEETROOT_STEW = ITEMS.registerItem("rosey_beetroot_stew",
+    public static final DeferredItem<Item> ROSEY_BEETROOT_STEW = FOODS.registerItem("rosey_beetroot_stew",
             properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.ROSEY_BEETROOT_STEW, ModFoodProperties.ROSEY_BEETROOT_STEW_EFFECT)
                     .usingConvertsTo(Items.BOWL)));
-    public static final DeferredItem<Item> ROSE_GILDED_COOKIE = ITEMS.registerItem("rose_gilded_cookie",
+    public static final DeferredItem<Item> ROSE_GILDED_COOKIE = FOODS.registerItem("rose_gilded_cookie",
             properties -> new Item(properties.food(ModFoodProperties.ROSE_GILDED_COOKIE, ModFoodProperties.ROSE_GILDED_COOKIE_EFFECT)));
-    public static final DeferredItem<Item> ROSE_GILDED_MUSHROOM = ITEMS.registerItem("rose_gilded_mushroom",
+    public static final DeferredItem<Item> ROSE_GILDED_MUSHROOM = FOODS.registerItem("rose_gilded_mushroom",
             properties -> new Item(properties.food(ModFoodProperties.ROSE_GILDED_MUSHROOM, ModFoodProperties.ROSE_GILDED_MUSHROOM_EFFECT)));
 
     // Omelette -> partial -> crumbs -> bowl (each bite leaves the next stage behind)
-    public static final DeferredItem<Item> ROSE_MUSHROOM_CRUMBS = ITEMS.registerItem("rose_mushroom_crumbs",
+    public static final DeferredItem<Item> ROSE_MUSHROOM_CRUMBS = FOODS.registerItem("rose_mushroom_crumbs",
             properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.ROSE_MUSHROOM_CRUMBS, ModFoodProperties.ROSE_MUSHROOM_OMELETTE_EFFECT)
                     .usingConvertsTo(Items.BOWL)));
-    public static final DeferredItem<Item> ROSE_MUSHROOM_PARTIAL = ITEMS.registerItem("rose_mushroom_partial",
+    public static final DeferredItem<Item> ROSE_MUSHROOM_PARTIAL = FOODS.registerItem("rose_mushroom_partial",
             properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.ROSE_MUSHROOM_PARTIAL, ModFoodProperties.ROSE_MUSHROOM_OMELETTE_EFFECT)
                     .usingConvertsTo(ROSE_MUSHROOM_CRUMBS.get())));
-    public static final DeferredItem<Item> ROSE_MUSHROOM_OMELETTE = ITEMS.registerItem("rose_mushroom_omelette",
+    public static final DeferredItem<Item> ROSE_MUSHROOM_OMELETTE = FOODS.registerItem("rose_mushroom_omelette",
             properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.ROSE_MUSHROOM_OMELETTE, ModFoodProperties.ROSE_MUSHROOM_OMELETTE_EFFECT)
                     .usingConvertsTo(ROSE_MUSHROOM_PARTIAL.get())));
 
     // Full jelly -> half jelly
-    public static final DeferredItem<Item> ROSE_HALF_JELLY = ITEMS.registerItem("rose_half_jelly",
+    public static final DeferredItem<Item> ROSE_HALF_JELLY = FOODS.registerItem("rose_half_jelly",
             properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.ROSE_HALF_JELLY, ModFoodProperties.ROSE_FULL_JELLY_EFFECT)));
-    public static final DeferredItem<Item> ROSE_FULL_JELLY = ITEMS.registerItem("rose_full_jelly",
+    public static final DeferredItem<Item> ROSE_FULL_JELLY = FOODS.registerItem("rose_full_jelly",
             properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.ROSE_FULL_JELLY, ModFoodProperties.ROSE_FULL_JELLY_EFFECT)
                     .usingConvertsTo(ROSE_HALF_JELLY.get())));
 
@@ -77,5 +81,8 @@ public class ModItems {
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
+        if (!RgeConfig.notHungry) {
+            FOODS.register(eventBus);
+        }
     }
 }

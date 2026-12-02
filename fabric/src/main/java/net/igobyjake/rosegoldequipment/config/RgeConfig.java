@@ -26,8 +26,8 @@ public final class RgeConfig {
      * per piece instead of 3/7/5/2 and 0). Mining level, speed and damage don't change.
      */
     public static boolean roseDiamonds = false;
-    /** Rose gold foods give their potion effects (off = they only fill hunger). */
-    public static boolean foodEffects = true;
+    /** Not Hungry: true = the rose gold foods are not added to the game at all (no items, recipes or creative tab entries). */
+    public static boolean notHungry = false;
 
     private RgeConfig() {}
 

@@ -1,5 +1,6 @@
 package net.igobyjake.rosegoldequipment.item;
 
+import net.igobyjake.rosegoldequipment.config.RgeConfig;
 import net.igobyjake.rosegoldequipment.rosegoldequipment;
 import net.igobyjake.rosegoldequipment.block.ModBlocks;
 import net.minecraft.core.registries.Registries;
@@ -23,15 +24,17 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.ROSE_GOLD_NUGGET);
                         output.accept(ModItems.RAW_ROSE_GOLD);
 
-                        output.accept(ModItems.ROSE_MUSHROOM_CRUMBS);
-                        output.accept(ModItems.ROSE_MUSHROOM_PARTIAL);
-                        output.accept(ModItems.ROSE_MUSHROOM_OMELETTE);
-                        output.accept(ModItems.ROSE_HALF_JELLY);
-                        output.accept(ModItems.ROSE_FULL_JELLY);
-                        output.accept(ModItems.ROSE_GILDED_BEETROOT);
-                        output.accept(ModItems.ROSE_GILDED_COOKIE);
-                        output.accept(ModItems.ROSE_GILDED_MUSHROOM);
-                        output.accept(ModItems.ROSEY_BEETROOT_STEW);
+                        if (!RgeConfig.notHungry) {   // the not_hungry setting leaves the foods out
+                            output.accept(ModItems.ROSE_MUSHROOM_CRUMBS);
+                            output.accept(ModItems.ROSE_MUSHROOM_PARTIAL);
+                            output.accept(ModItems.ROSE_MUSHROOM_OMELETTE);
+                            output.accept(ModItems.ROSE_HALF_JELLY);
+                            output.accept(ModItems.ROSE_FULL_JELLY);
+                            output.accept(ModItems.ROSE_GILDED_BEETROOT);
+                            output.accept(ModItems.ROSE_GILDED_COOKIE);
+                            output.accept(ModItems.ROSE_GILDED_MUSHROOM);
+                            output.accept(ModItems.ROSEY_BEETROOT_STEW);
+                        }
 
                         output.accept(ModItems.ROSE_GOLDEN_SWORD);
                         output.accept(ModItems.ROSE_GOLDEN_SPEAR);
