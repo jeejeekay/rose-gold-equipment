@@ -4,7 +4,6 @@ import net.igobyjake.rosegoldequipment.config.RgeConfig;
 import net.igobyjake.rosegoldequipment.rosegoldequipment;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
-import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -50,15 +49,15 @@ public class ModItems {
 
     // ---- Tools ----
     public static final DeferredItem<SwordItem> ROSE_GOLDEN_SWORD = ITEMS.registerItem("rose_golden_sword",
-            properties -> new SwordItem(ModToolTiers.ROSE_GOLD, properties.attributes(SwordItem.createAttributes(ModToolTiers.ROSE_GOLD, 4, -2.4F))));
+            properties -> new SwordItem(ModToolTiers.ROSE_GOLD, 4, -2.4F, properties));
     public static final DeferredItem<PickaxeItem> ROSE_GOLDEN_PICKAXE = ITEMS.registerItem("rose_golden_pickaxe",
-            properties -> new PickaxeItem(ModToolTiers.ROSE_GOLD, properties.attributes(DiggerItem.createAttributes(ModToolTiers.ROSE_GOLD, 2.0F, -2.8F))));
+            properties -> new PickaxeItem(ModToolTiers.ROSE_GOLD, 2, -2.8F, properties));
     public static final DeferredItem<ShovelItem> ROSE_GOLDEN_SHOVEL = ITEMS.registerItem("rose_golden_shovel",
-            properties -> new ShovelItem(ModToolTiers.ROSE_GOLD, properties.attributes(DiggerItem.createAttributes(ModToolTiers.ROSE_GOLD, 2.5F, -3.0F))));
+            properties -> new ShovelItem(ModToolTiers.ROSE_GOLD, 2.5F, -3.0F, properties));
     public static final DeferredItem<AxeItem> ROSE_GOLDEN_AXE = ITEMS.registerItem("rose_golden_axe",
-            properties -> new AxeItem(ModToolTiers.ROSE_GOLD, properties.attributes(DiggerItem.createAttributes(ModToolTiers.ROSE_GOLD, 7.0F, -3.1F))));
+            properties -> new AxeItem(ModToolTiers.ROSE_GOLD, 7.0F, -3.1F, properties));
     public static final DeferredItem<HoeItem> ROSE_GOLDEN_HOE = ITEMS.registerItem("rose_golden_hoe",
-            properties -> new HoeItem(ModToolTiers.ROSE_GOLD, properties.attributes(DiggerItem.createAttributes(ModToolTiers.ROSE_GOLD, -1.0F, -1.0F))));
+            properties -> new HoeItem(ModToolTiers.ROSE_GOLD, -1, -1.0F, properties));
 
     // ---- Armor ----
     public static final DeferredItem<ArmorItem> ROSE_GOLDEN_HELMET = armor("rose_golden_helmet", ArmorItem.Type.HELMET);
@@ -68,7 +67,7 @@ public class ModItems {
 
     private static DeferredItem<ArmorItem> armor(String name, ArmorItem.Type type) {
         return ITEMS.registerItem(name, properties -> new ArmorItem(ModArmorMaterials.ROSE_GOLD, type,
-                properties.durability(ArmorStats.durability(type))));
+                properties));
     }
 
     public static void register(IEventBus eventBus) {

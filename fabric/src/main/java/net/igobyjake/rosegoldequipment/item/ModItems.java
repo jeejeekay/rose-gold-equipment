@@ -9,7 +9,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -49,15 +48,15 @@ public class ModItems {
 
     // ---- Tools ----
     public static final Item ROSE_GOLDEN_SWORD = registerItem("rose_golden_sword",
-            properties -> new SwordItem(ModToolTiers.ROSE_GOLD, properties.attributes(SwordItem.createAttributes(ModToolTiers.ROSE_GOLD, 4, -2.4F))));
+            properties -> new SwordItem(ModToolTiers.ROSE_GOLD, 4, -2.4F, properties));
     public static final Item ROSE_GOLDEN_PICKAXE = registerItem("rose_golden_pickaxe",
-            properties -> new PickaxeItem(ModToolTiers.ROSE_GOLD, properties.attributes(DiggerItem.createAttributes(ModToolTiers.ROSE_GOLD, 2.0F, -2.8F))));
+            properties -> new PickaxeItem(ModToolTiers.ROSE_GOLD, 2, -2.8F, properties));
     public static final Item ROSE_GOLDEN_SHOVEL = registerItem("rose_golden_shovel",
-            properties -> new ShovelItem(ModToolTiers.ROSE_GOLD, properties.attributes(DiggerItem.createAttributes(ModToolTiers.ROSE_GOLD, 2.5F, -3.0F))));
+            properties -> new ShovelItem(ModToolTiers.ROSE_GOLD, 2.5F, -3.0F, properties));
     public static final Item ROSE_GOLDEN_AXE = registerItem("rose_golden_axe",
-            properties -> new AxeItem(ModToolTiers.ROSE_GOLD, properties.attributes(DiggerItem.createAttributes(ModToolTiers.ROSE_GOLD, 7.0F, -3.1F))));
+            properties -> new AxeItem(ModToolTiers.ROSE_GOLD, 7.0F, -3.1F, properties));
     public static final Item ROSE_GOLDEN_HOE = registerItem("rose_golden_hoe",
-            properties -> new HoeItem(ModToolTiers.ROSE_GOLD, properties.attributes(DiggerItem.createAttributes(ModToolTiers.ROSE_GOLD, -1.0F, -1.0F))));
+            properties -> new HoeItem(ModToolTiers.ROSE_GOLD, -1, -1.0F, properties));
 
     // ---- Armor ----
     public static final Item ROSE_GOLDEN_HELMET = armor("rose_golden_helmet", ArmorItem.Type.HELMET);
@@ -67,7 +66,7 @@ public class ModItems {
 
     private static Item armor(String name, ArmorItem.Type type) {
         return registerItem(name, properties -> new ArmorItem(ModArmorMaterials.ROSE_GOLD, type,
-                properties.durability(ArmorStats.durability(type))));
+                properties));
     }
 
     private static Item registerFood(String name, Function<Item.Properties, Item> function) {

@@ -4,7 +4,6 @@ import net.igobyjake.rosegoldequipment.config.ModConfigs;
 import com.mojang.logging.LogUtils;
 import net.igobyjake.rosegoldequipment.block.ModBlocks;
 import net.igobyjake.rosegoldequipment.item.ModCreativeModeTabs;
-import net.igobyjake.rosegoldequipment.item.ModArmorMaterials;
 import net.igobyjake.rosegoldequipment.item.ModItems;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
@@ -35,7 +34,6 @@ public class rosegoldequipment {
         // Settings first: items read them when they are created.
         ModConfigs.register(modContainer);
         ModCreativeModeTabs.register(modEventBus);
-        ModArmorMaterials.register(modEventBus);
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
 

@@ -24,7 +24,7 @@
     "###"
   ],
   "result": {
-    "count": 8,
-    "id": "rosegoldequipment:rose_gilded_cookie"
+    "item": "rosegoldequipment:rose_gilded_cookie",
+    "count": 8
   }
 }

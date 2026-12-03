@@ -1,7 +1,6 @@
 package net.igobyjake.rosegoldequipment.gametest;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -12,18 +11,15 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.core.Holder;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.armortrim.TrimMaterial;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
@@ -131,15 +127,15 @@ public final class RoseGoldChecks {
 
     private static ItemStack eat(GameTestHelper h, Player player, String food) {
         ItemStack stack = new ItemStack(item(food));
-        FoodProperties props = stack.get(DataComponents.FOOD);
+        FoodProperties props = stack.getItem().getFoodProperties();
         check(h, props != null && props.canAlwaysEat(), food + " should be edible even when full");
         return stack.finishUsingItem(h.getLevel(), player);
     }
 
-    private static void effect(GameTestHelper h, Player player, Holder<MobEffect> effect, int amplifier, String food) {
+    private static void effect(GameTestHelper h, Player player, MobEffect effect, int amplifier, String food) {
         MobEffectInstance inst = player.getEffect(effect);
         check(h, inst != null && inst.getAmplifier() == amplifier,
-                food + " should give " + effect.getRegisteredName() + " level " + (amplifier + 1) + ", got " + inst);
+                food + " should give " + BuiltInRegistries.MOB_EFFECT.getKey(effect) + " level " + (amplifier + 1) + ", got " + inst);
     }
 
     /** Every food: right effects, right leftover item. */
@@ -153,7 +149,7 @@ public final class RoseGoldChecks {
             h.succeed();
             return;
         }
-        Player p = h.makeMockPlayer(GameType.SURVIVAL);
+        Player p = h.makeMockPlayer();
         ItemStack left;
 
         eat(h, p, "rose_gilded_beetroot");

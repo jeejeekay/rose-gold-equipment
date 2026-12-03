@@ -1,19 +1,35 @@
 package net.igobyjake.rosegoldequipment.item;
 
-import net.igobyjake.rosegoldequipment.rosegoldequipment;
-import net.minecraft.core.registries.Registries;
+import net.igobyjake.rosegoldequipment.config.RgeConfig;
+import net.igobyjake.rosegoldequipment.util.ModTags;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.world.item.crafting.Ingredient;
 
 public class ModArmorMaterials {
-    public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, rosegoldequipment.MOD_ID);
-
-    // Stats are in ArmorStats (same on Fabric).
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ROSE_GOLD = ARMOR_MATERIALS.register("rose_gold", ArmorStats::roseGold);
-
-    public static void register(IEventBus eventBus) {
-        ARMOR_MATERIALS.register(eventBus);
-    }
+    public static final ArmorMaterial ROSE_GOLD = new ArmorMaterial() {
+        /** Durability: x20 (x33 with rose_diamonds) times 11/16/15/13 for helmet/chestplate/leggings/boots. */
+        @Override public int getDurabilityForType(ArmorItem.Type type) {
+            return type.getDurability(RgeConfig.armorDurabilityMultiplier());
+        }
+        /** 3/7/5/2 armor; diamond's 3/8/6/3 with the rose_diamonds setting. */
+        @Override public int getDefenseForType(ArmorItem.Type type) {
+            int[] points = RgeConfig.armorPoints();
+            return switch (type) {
+                case HELMET -> points[0];
+                case CHESTPLATE -> points[1];
+                case LEGGINGS -> points[2];
+                case BOOTS -> points[3];
+            };
+        }
+        @Override public int getEnchantmentValue() { return 45; }
+        @Override public SoundEvent getEquipSound() { return SoundEvents.ARMOR_EQUIP_GOLD; }
+        @Override public Ingredient getRepairIngredient() { return Ingredient.of(ModTags.Items.ROSE_GOLD_REPAIRABLE); }
+        // Armor textures: rosegoldequipment:rose_gold_layer_1.png / _layer_2.png in textures/models/armor
+        @Override public String getName() { return "rosegoldequipment:rose_gold"; }
+        @Override public float getToughness() { return RgeConfig.armorToughness(); }   // 0 (2 with rose_diamonds)
+        @Override public float getKnockbackResistance() { return 0; }
+    };
 }

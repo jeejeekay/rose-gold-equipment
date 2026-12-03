@@ -10,7 +10,7 @@
     "###"
   ],
   "result": {
-    "count": 2,
-    "id": "rosegoldequipment:rose_gold_trapdoor"
+    "item": "rosegoldequipment:rose_gold_trapdoor",
+    "count": 2
   }
 }
