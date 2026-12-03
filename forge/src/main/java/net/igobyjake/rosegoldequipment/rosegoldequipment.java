@@ -3,13 +3,11 @@ package net.igobyjake.rosegoldequipment;
 import com.mojang.logging.LogUtils;
 import net.igobyjake.rosegoldequipment.block.ModBlocks;
 import net.igobyjake.rosegoldequipment.config.ModConfigs;
-import net.igobyjake.rosegoldequipment.item.ModCreativeModeTabs;
 import net.igobyjake.rosegoldequipment.item.ModItems;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.PathPackResources;
+import net.minecraftforge.resource.PathPackResources;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraftforge.api.distmarker.Dist;
@@ -34,7 +32,6 @@ public class rosegoldequipment {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         // Settings first: items read them when they are created.
         ModConfigs.register();
-        ModCreativeModeTabs.register(modEventBus);
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
 
@@ -47,10 +44,11 @@ public class rosegoldequipment {
     private static void addWoodenHandlesPack(AddPackFindersEvent event) {
         if (event.getPackType() != PackType.CLIENT_RESOURCES) return;
         Path path = ModList.get().getModFileById(MOD_ID).getFile().findResource("resourcepacks/wooden_handles");
-        Pack pack = Pack.readMetaAndCreate("builtin/" + MOD_ID + "_wooden_handles",
-                Component.translatable("resourcepack.rosegoldequipment.wooden_handles"), false,
-                id -> new PathPackResources(id, path, true), PackType.CLIENT_RESOURCES, Pack.Position.TOP, PackSource.BUILT_IN);
-        if (pack != null) event.addRepositorySource(packs -> packs.accept(pack));
+        event.addRepositorySource((packs, packConstructor) -> {
+            Pack pack = Pack.create("builtin/" + MOD_ID + "_wooden_handles", false,
+                    () -> new PathPackResources("Rose Gold Equipment: wooden handles", path), packConstructor, Pack.Position.TOP, PackSource.BUILT_IN);
+            if (pack != null) packs.accept(pack);
+        });
     }
 
     @Mod.EventBusSubscriber(modid = MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)

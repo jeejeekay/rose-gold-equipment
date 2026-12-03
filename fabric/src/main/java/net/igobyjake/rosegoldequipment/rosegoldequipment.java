@@ -1,11 +1,12 @@
 package net.igobyjake.rosegoldequipment;
 
 import net.igobyjake.rosegoldequipment.config.ConfigFile;
+import net.igobyjake.rosegoldequipment.config.RgeConfig;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.igobyjake.rosegoldequipment.block.ModBlocks;
 import net.igobyjake.rosegoldequipment.item.ModItemGroups;
@@ -21,6 +22,8 @@ public class rosegoldequipment implements ModInitializer {
 	public void onInitialize() {
 		// Settings first: items read them when they are created.
 		ConfigFile.load();
+		// Food recipes load only when the foods exist (see the not_hungry setting).
+		ResourceConditions.register(new ResourceLocation(MOD_ID, "foods_enabled"), json -> !RgeConfig.notHungry);
 		ModItemGroups.registerItemGroups();
 		ModItems.registerModItems();
 		ModBlocks.registerModBlocks();
@@ -30,6 +33,6 @@ public class rosegoldequipment implements ModInitializer {
 		// Options -> Resource Packs. Change NORMAL to DEFAULT_ENABLED to have it on by default.
 		FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(mod -> ResourceManagerHelper.registerBuiltinResourcePack(
 				new ResourceLocation(MOD_ID, "wooden_handles"), mod,
-				Component.translatable("resourcepack.rosegoldequipment.wooden_handles"), ResourcePackActivationType.NORMAL));
+				"Rose Gold Equipment: wooden handles", ResourcePackActivationType.NORMAL));
 	}
 }

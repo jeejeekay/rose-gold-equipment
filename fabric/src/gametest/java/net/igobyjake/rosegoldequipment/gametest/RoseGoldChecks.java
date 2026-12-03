@@ -1,7 +1,8 @@
 package net.igobyjake.rosegoldequipment.gametest;
 
+import net.minecraft.core.Registry;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
@@ -35,17 +36,17 @@ public final class RoseGoldChecks {
     private RoseGoldChecks() {}
 
     static void check(GameTestHelper h, boolean condition, String message) {
-        h.assertTrue(condition, message);
+        if (!condition) throw new GameTestAssertException(message);
     }
 
     static Item item(String name) {
-        Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(MOD, name));
+        Item item = Registry.ITEM.get(new ResourceLocation(MOD, name));
         if (item == null || item == Items.AIR) throw new IllegalStateException("missing item " + MOD + ":" + name);
         return item;
     }
 
     static Block block(String name) {
-        Block block = BuiltInRegistries.BLOCK.get(new ResourceLocation(MOD, name));
+        Block block = Registry.BLOCK.get(new ResourceLocation(MOD, name));
         if (block == null || block == Blocks.AIR) throw new IllegalStateException("missing block " + MOD + ":" + name);
         return block;
     }
@@ -94,7 +95,7 @@ public final class RoseGoldChecks {
     private static void effect(GameTestHelper h, Player player, MobEffect effect, int amplifier, String food) {
         MobEffectInstance inst = player.getEffect(effect);
         check(h, inst != null && inst.getAmplifier() == amplifier,
-                food + " should give " + BuiltInRegistries.MOB_EFFECT.getKey(effect) + " level " + (amplifier + 1) + ", got " + inst);
+                food + " should give " + Registry.MOB_EFFECT.getKey(effect) + " level " + (amplifier + 1) + ", got " + inst);
     }
 
     /** Every food: right effects, right leftover item. */
@@ -103,7 +104,7 @@ public final class RoseGoldChecks {
             // not_hungry on: the food items don't exist.
             for (String food : new String[]{"rose_gilded_beetroot", "rosey_beetroot_stew", "rose_gilded_cookie", "rose_gilded_mushroom",
                     "rose_mushroom_omelette", "rose_mushroom_partial", "rose_mushroom_crumbs", "rose_full_jelly", "rose_half_jelly"}) {
-                check(h, !BuiltInRegistries.ITEM.containsKey(new ResourceLocation(MOD, food)), "not_hungry is on but " + food + " exists");
+                check(h, !Registry.ITEM.containsKey(new ResourceLocation(MOD, food)), "not_hungry is on but " + food + " exists");
             }
             h.succeed();
             return;

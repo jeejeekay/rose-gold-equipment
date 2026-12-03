@@ -36,5 +36,6 @@
   "rosegoldequipment.configuration.rose_diamonds": "Rosédiamanter",
   "rosegoldequipment.configuration.rose_diamonds.tooltip": "Ger roséguldsverktyg och -rustning samma hållbarhet och egenskaper som diamant. Kräver en omstart av spelet.",
   "rosegoldequipment.configuration.not_hungry": "Inte hungrig",
-  "rosegoldequipment.configuration.not_hungry.tooltip": "Inte hungrig: tar bort all roséguldsmat från spelet. Kräver en omstart av spelet."
+  "rosegoldequipment.configuration.not_hungry.tooltip": "Inte hungrig: tar bort all roséguldsmat från spelet. Kräver en omstart av spelet.",
+  "itemGroup.rosegoldequipment.rose_gold_group": "Roséguldsutrustning"
 }

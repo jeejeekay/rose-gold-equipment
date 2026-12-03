@@ -26,5 +26,6 @@
   "block.rosegoldequipment.rose_gold_door": "玫瑰金门",
   "block.rosegoldequipment.rose_gold_trapdoor": "玫瑰金活板门",
   "trim_material.rosegoldequipment.rose_gold": "玫瑰金质",
-  "itemgroup.rosegoldequipment.rose_gold_group": "玫瑰金装备"
+  "itemgroup.rosegoldequipment.rose_gold_group": "玫瑰金装备",
+  "itemGroup.rosegoldequipment.rose_gold_group": "玫瑰金装备"
 }

@@ -36,5 +36,6 @@
   "rosegoldequipment.configuration.rose_diamonds": "Diamantes Rosé",
   "rosegoldequipment.configuration.rose_diamonds.tooltip": "Dá às ferramentas e armaduras de ouro rosé a durabilidade e os atributos de diamante. Requer reiniciar o jogo.",
   "rosegoldequipment.configuration.not_hungry": "Sem Fome",
-  "rosegoldequipment.configuration.not_hungry.tooltip": "Sem Fome: remove do jogo todos os alimentos de ouro rosé. Requer reiniciar o jogo."
+  "rosegoldequipment.configuration.not_hungry.tooltip": "Sem Fome: remove do jogo todos os alimentos de ouro rosé. Requer reiniciar o jogo.",
+  "itemGroup.rosegoldequipment.rose_gold_group": "Equipamentos de Ouro Rosé"
 }

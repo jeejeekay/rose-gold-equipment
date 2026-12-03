@@ -36,5 +36,6 @@
   "rosegoldequipment.configuration.rose_diamonds": "Rose Diamonds",
   "rosegoldequipment.configuration.rose_diamonds.tooltip": "Give rose gold tools and armor diamond durability and stats. Needs a restart.",
   "rosegoldequipment.configuration.not_hungry": "Not Hungry",
-  "rosegoldequipment.configuration.not_hungry.tooltip": "Not Hungry: remove all rose gold foods from the game. Needs a restart."
+  "rosegoldequipment.configuration.not_hungry.tooltip": "Not Hungry: remove all rose gold foods from the game. Needs a restart.",
+  "itemGroup.rosegoldequipment.rose_gold_group": "Rose Gold Equipment"
 }

@@ -36,5 +36,6 @@
   "rosegoldequipment.configuration.rose_diamonds": "Рожеві діаманти",
   "rosegoldequipment.configuration.rose_diamonds.tooltip": "Надає інструментам і обладункам з рожевого золота міцність і характеристики діамантових. Потребує перезапуску гри.",
   "rosegoldequipment.configuration.not_hungry": "Без голоду",
-  "rosegoldequipment.configuration.not_hungry.tooltip": "Без голоду: прибирає з гри всю їжу з рожевого золота. Потребує перезапуску гри."
+  "rosegoldequipment.configuration.not_hungry.tooltip": "Без голоду: прибирає з гри всю їжу з рожевого золота. Потребує перезапуску гри.",
+  "itemGroup.rosegoldequipment.rose_gold_group": "Спорядження з рожевого золота"
 }

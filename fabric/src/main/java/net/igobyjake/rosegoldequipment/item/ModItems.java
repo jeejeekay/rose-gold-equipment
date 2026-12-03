@@ -1,14 +1,12 @@
 package net.igobyjake.rosegoldequipment.item;
 
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.igobyjake.rosegoldequipment.config.RgeConfig;
 import net.igobyjake.rosegoldequipment.rosegoldequipment;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -59,12 +57,12 @@ public class ModItems {
             properties -> new HoeItem(ModToolTiers.ROSE_GOLD, -1, -1.0F, properties));
 
     // ---- Armor ----
-    public static final Item ROSE_GOLDEN_HELMET = armor("rose_golden_helmet", ArmorItem.Type.HELMET);
-    public static final Item ROSE_GOLDEN_CHESTPLATE = armor("rose_golden_chestplate", ArmorItem.Type.CHESTPLATE);
-    public static final Item ROSE_GOLDEN_LEGGINGS = armor("rose_golden_leggings", ArmorItem.Type.LEGGINGS);
-    public static final Item ROSE_GOLDEN_BOOTS = armor("rose_golden_boots", ArmorItem.Type.BOOTS);
+    public static final Item ROSE_GOLDEN_HELMET = armor("rose_golden_helmet", EquipmentSlot.HEAD);
+    public static final Item ROSE_GOLDEN_CHESTPLATE = armor("rose_golden_chestplate", EquipmentSlot.CHEST);
+    public static final Item ROSE_GOLDEN_LEGGINGS = armor("rose_golden_leggings", EquipmentSlot.LEGS);
+    public static final Item ROSE_GOLDEN_BOOTS = armor("rose_golden_boots", EquipmentSlot.FEET);
 
-    private static Item armor(String name, ArmorItem.Type type) {
+    private static Item armor(String name, EquipmentSlot type) {
         return registerItem(name, properties -> new ArmorItem(ModArmorMaterials.ROSE_GOLD, type,
                 properties));
     }
@@ -74,16 +72,11 @@ public class ModItems {
     }
 
     private static Item registerItem(String name, Function<Item.Properties, Item> function) {
-        return Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(rosegoldequipment.MOD_ID, name),
-                function.apply(new Item.Properties()));
+        return Registry.register(Registry.ITEM, new ResourceLocation(rosegoldequipment.MOD_ID, name),
+                function.apply(ModItemGroups.props()));
     }
 
     public static void registerModItems() {
         rosegoldequipment.LOGGER.info("Registering items for " + rosegoldequipment.MOD_ID);
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
-            entries.accept(ROSE_GOLD_INGOT);
-            entries.accept(ROSE_GOLD_NUGGET);
-            entries.accept(RAW_ROSE_GOLD);
-        });
     }
 }
