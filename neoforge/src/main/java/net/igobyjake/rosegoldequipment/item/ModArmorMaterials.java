@@ -12,7 +12,13 @@ public class ModArmorMaterials {
     public static final ArmorMaterial ROSE_GOLD = new ArmorMaterial() {
         /** Durability: x20 (x33 with rose_diamonds) times 11/16/15/13 for helmet/chestplate/leggings/boots. */
         @Override public int getDurabilityForType(ArmorItem.Type type) {
-            return type.getDurability(RgeConfig.armorDurabilityMultiplier());
+            int base = switch (type) {
+                case HELMET -> 11;
+                case CHESTPLATE -> 16;
+                case LEGGINGS -> 15;
+                case BOOTS -> 13;
+            };
+            return base * RgeConfig.armorDurabilityMultiplier();
         }
         /** 3/7/5/2 armor; diamond's 3/8/6/3 with the rose_diamonds setting. */
         @Override public int getDefenseForType(ArmorItem.Type type) {
