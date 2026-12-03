@@ -4,22 +4,17 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v5
       - run: |
           set +e
-          echo "== NeoForge"; curl -s https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml | grep -oE '<version>[^<]+' | sed 's/<version>//' > neo.txt
-          for v in 20.2 20.3 20.4 20.5 20.6 21.0 21.1 21.2 21.3 21.4 21.5 21.6 21.7 21.8 21.9 21.10; do echo "$v -> $(grep -E "^$v\.[0-9]+" neo.txt | sort -V | tail -1)"; done
-          echo "== Forge"; curl -s https://maven.minecraftforge.net/net/minecraftforge/forge/maven-metadata.xml | grep -oE '<version>[^<]+' | sed 's/<version>//' > forge.txt
-          for v in 1.19.2 1.19.4 1.20.1; do echo "$v -> $(grep -E "^$v-" forge.txt | sort -V | tail -1)"; done
-          echo "== Fabric API"; curl -s https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml | grep -oE '<version>[^<]+' | sed 's/<version>//' > fapi.txt
-          for v in 1.19.2 1.19.4 1.20.1 1.20.4 1.20.6 1.21.1 1.21.3 1.21.4 1.21.5 1.21.8 1.21.10; do echo "$v -> $(grep -E "\+$v$" fapi.txt | sort -V | tail -1)"; done
-          echo "== Fabric loader"; curl -s https://meta.fabricmc.net/v2/versions/loader | grep -oE '"version": *"[^"]+"' | head -3
-          echo "== Loom"; curl -s https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml | grep -oE '<version>[^<]+' | tail -25 | tr '\n' ' '; echo
-          echo "== Loom remap"; curl -s https://maven.fabricmc.net/net/fabricmc/fabric-loom-remap/net.fabricmc.fabric-loom-remap.gradle.plugin/maven-metadata.xml | grep -oE '<version>[^<]+' | tail -10 | tr '\n' ' '; echo
-          echo "== Parchment"; for v in 1.19.2 1.19.4 1.20.1 1.20.4 1.20.6 1.21.1 1.21.3 1.21.4 1.21.5 1.21.8 1.21.10; do echo "$v -> $(curl -s https://maven.parchmentmc.org/org/parchmentmc/data/parchment-$v/maven-metadata.xml | grep -oE '<release>[^<]+' | sed 's/<release>//')"; done
-          echo "== ModDevGradle"; curl -s https://maven.neoforged.net/releases/net/neoforged/moddev/net.neoforged.moddev.gradle.plugin/maven-metadata.xml | grep -oE '<version>[^<]+' | tail -8 | tr '\n' ' '; echo
-          echo "== ForgeGradle"; curl -s https://maven.minecraftforge.net/net/minecraftforge/gradle/ForgeGradle/maven-metadata.xml | grep -oE '<version>6[^<]+' | tail -3 | tr '\n' ' '; echo
-          echo "== Modrinth modmenu/cloth"; for v in 1.19.2 1.19.4 1.20.1 1.20.4 1.20.6 1.21.1 1.21.3 1.21.4 1.21.5 1.21.8 1.21.10; do
-            mm=$(curl -s "https://api.modrinth.com/v2/project/modmenu/version?game_versions=%5B%22$v%22%5D&loaders=%5B%22fabric%22%5D" | grep -oE '"version_number":"[^"]+"' | head -1)
-            cc=$(curl -s "https://api.modrinth.com/v2/project/cloth-config/version?game_versions=%5B%22$v%22%5D&loaders=%5B%22fabric%22%5D" | grep -oE '"version_number":"[^"]+"' | head -1)
-            ccf=$(curl -s "https://api.modrinth.com/v2/project/cloth-config/version?game_versions=%5B%22$v%22%5D&loaders=%5B%22forge%22%5D" | grep -oE '"version_number":"[^"]+"' | head -1)
-            echo "$v modmenu $mm cloth $cc clothforge $ccf"; done
+          curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json > manifest.json
+          while read -r v; do
+            url=$(python3 -c "import json,sys;m=json.load(open('manifest.json'));print([x['url'] for x in m['versions'] if x['id']=='$v'][0])")
+            murl=$(curl -s "$url" | python3 -c "import json,sys;print(json.load(sys.stdin)['downloads']['client_mappings']['url'])")
+            curl -s "$murl" > "map-$v.txt"
+            echo "######## $v ($(wc -l < map-$v.txt) lines)"
+            while read -r q; do
+              [ -z "$q" ] && continue
+              echo "--- $q"; grep -E "$q" "map-$v.txt" | grep -v '^\s*[0-9]*:[0-9]*:.*lambda' | head -12
+            done < queries.txt
+          done < versions.txt

@@ -1,0 +1,6 @@
+MobEffect [a-z]+ (DAMAGE_BOOST|STRENGTH|DIG_SPEED|HASTE|MOVEMENT_SPEED|SPEED|HEAL|INSTANT_HEALTH) ->
+^net.minecraft.world.item.equipment.EquipmentAsset|^net.minecraft.world.item.equipment.EquipmentModel|^net.minecraft.world.item.equipment.ArmorMaterial |^net.minecraft.world.item.ArmorMaterial 
+^net.minecraft.world.item.equipment.trim.TrimMaterial |^net.minecraft.world.item.armortrim.TrimMaterial 
+makeMockPlayer|assertTrue\(boolean,
+^net.minecraft.world.level.block.state.properties.BlockSetType 
+BlockSetType (COPPER|IRON|GOLD) 
