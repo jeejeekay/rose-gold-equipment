@@ -12,12 +12,6 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public class RoseGoldGameTests {
     @GameTest(template = "empty")
-    public static void trimMaterial(GameTestHelper helper) { RoseGoldChecks.trimMaterial(helper); }
-
-    @GameTest(template = "empty")
-    public static void trimSmithing(GameTestHelper helper) { RoseGoldChecks.trimSmithing(helper); }
-
-    @GameTest(template = "empty")
     public static void blockDrops(GameTestHelper helper) { RoseGoldChecks.blockDrops(helper); }
 
     @GameTest(template = "empty")

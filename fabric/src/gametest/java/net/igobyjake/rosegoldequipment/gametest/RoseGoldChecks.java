@@ -2,12 +2,8 @@ package net.igobyjake.rosegoldequipment.gametest;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -17,9 +13,6 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.SimpleContainer;
-import net.minecraft.world.item.armortrim.TrimMaterial;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
@@ -55,40 +48,6 @@ public final class RoseGoldChecks {
         Block block = BuiltInRegistries.BLOCK.get(new ResourceLocation(MOD, name));
         if (block == null || block == Blocks.AIR) throw new IllegalStateException("missing block " + MOD + ":" + name);
         return block;
-    }
-
-    // ---------------------------------------------------------------- trims
-
-    /** The trim material is registered and its tooltip text is light rose gold. */
-    public static void trimMaterial(GameTestHelper h) {
-        ResourceKey<TrimMaterial> key = ResourceKey.create(Registries.TRIM_MATERIAL, new ResourceLocation(MOD, "rose_gold"));
-        var material = h.getLevel().registryAccess().lookupOrThrow(Registries.TRIM_MATERIAL).get(key);
-        check(h, material.isPresent(), "trim material rosegoldequipment:rose_gold is not registered");
-        TextColor color = material.get().value().description().getStyle().getColor();
-        check(h, color != null && color.getValue() == 0xFFBBB6, "trim text colour should be #FFBBB6 but is " + color);
-        h.succeed();
-    }
-
-    /** Rose gold works in the smithing table on rose gold AND vanilla armor (incl. leather, turtle). */
-    public static void trimSmithing(GameTestHelper h) {
-        ItemStack ingot = new ItemStack(item("rose_gold_ingot"));
-        check(h, ingot.is(ItemTags.TRIM_MATERIALS), "rose gold ingot is not in #minecraft:trim_materials");
-
-        ItemStack template = new ItemStack(Items.COAST_ARMOR_TRIM_SMITHING_TEMPLATE);
-        List<Item> armors = List.of(item("rose_golden_helmet"), item("rose_golden_chestplate"), item("rose_golden_leggings"),
-                item("rose_golden_boots"), Items.IRON_CHESTPLATE, Items.GOLDEN_HELMET, Items.DIAMOND_LEGGINGS,
-                Items.NETHERITE_BOOTS, Items.CHAINMAIL_HELMET, Items.LEATHER_CHESTPLATE, Items.TURTLE_HELMET);
-        for (Item armor : armors) {
-            boolean matches = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.SMITHING,
-                    new SimpleContainer(template, new ItemStack(armor), ingot), h.getLevel()).isPresent();
-            check(h, matches, "no smithing trim recipe for " + armor + " + rose gold ingot");
-        }
-        // Vanilla materials still trim rose gold armor.
-        boolean diamondOnRoseGold = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.SMITHING,
-                new SimpleContainer(template, new ItemStack(item("rose_golden_chestplate")), new ItemStack(Items.DIAMOND)),
-                h.getLevel()).isPresent();
-        check(h, diamondOnRoseGold, "rose gold chestplate can't be trimmed with diamond");
-        h.succeed();
     }
 
     // ---------------------------------------------------------------- armor

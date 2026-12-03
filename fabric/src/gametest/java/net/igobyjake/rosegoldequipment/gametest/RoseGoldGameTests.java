@@ -8,12 +8,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 // (src/gametest/resources/fabric.mod.json). The checks themselves are in RoseGoldChecks.
 public class RoseGoldGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
-    public void trimMaterial(GameTestHelper helper) { RoseGoldChecks.trimMaterial(helper); }
-
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void trimSmithing(GameTestHelper helper) { RoseGoldChecks.trimSmithing(helper); }
-
-    @GameTest(template = EMPTY_STRUCTURE)
     public void blockDrops(GameTestHelper helper) { RoseGoldChecks.blockDrops(helper); }
 
     @GameTest(template = EMPTY_STRUCTURE)

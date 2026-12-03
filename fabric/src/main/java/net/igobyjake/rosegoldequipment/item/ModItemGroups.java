@@ -4,17 +4,13 @@ import net.igobyjake.rosegoldequipment.config.RgeConfig;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.igobyjake.rosegoldequipment.rosegoldequipment;
 import net.igobyjake.rosegoldequipment.block.ModBlocks;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
 public class ModItemGroups {
-    public static final CreativeModeTab ROSE_GOLD_ITEMS_GROUP = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
-            new ResourceLocation(rosegoldequipment.MOD_ID, "rose_gold_group"),
-            FabricItemGroup.builder().icon(() -> new ItemStack(ModItems.ROSE_GOLD_INGOT))
+    public static final CreativeModeTab ROSE_GOLD_ITEMS_GROUP = FabricItemGroup.builder(new ResourceLocation(rosegoldequipment.MOD_ID, "rose_gold_group")).icon(() -> new ItemStack(ModItems.ROSE_GOLD_INGOT))
                     .title(Component.translatable("itemgroup.rosegoldequipment.rose_gold_group"))
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.ROSE_GOLD_INGOT);
@@ -46,7 +42,7 @@ public class ModItemGroups {
 
                         output.accept(ModBlocks.ROSE_GOLD_DOOR);
                         output.accept(ModBlocks.ROSE_GOLD_TRAPDOOR);
-                    }).build());
+                    }).build();
 
     public static void registerItemGroups() {
         rosegoldequipment.LOGGER.info("Registering creative tab for " + rosegoldequipment.MOD_ID);
