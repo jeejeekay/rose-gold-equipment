@@ -12,9 +12,5 @@ jobs:
             url=$(python3 -c "import json,sys;m=json.load(open('manifest.json'));print([x['url'] for x in m['versions'] if x['id']=='$v'][0])")
             murl=$(curl -s "$url" | python3 -c "import json,sys;print(json.load(sys.stdin)['downloads']['client_mappings']['url'])")
             curl -s "$murl" > "map-$v.txt"
-            echo "######## $v ($(wc -l < map-$v.txt) lines)"
-            while read -r q; do
-              [ -z "$q" ] && continue
-              echo "--- $q"; grep -E "$q" "map-$v.txt" | grep -v '^\s*[0-9]*:[0-9]*:.*lambda' | head -12
-            done < queries.txt
+            echo "######## $v"; python3 dump.py "map-$v.txt"
           done < versions.txt
