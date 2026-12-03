@@ -1,8 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:registered",
-      "value": "rosegoldequipment:rose_full_jelly"
+      "type": "neoforge:item_exists",
+      "item": "rosegoldequipment:rose_full_jelly"
     }
   ],
   "type": "minecraft:crafting_shapeless",

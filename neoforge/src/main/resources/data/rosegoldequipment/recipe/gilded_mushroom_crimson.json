@@ -1,8 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:registered",
-      "value": "rosegoldequipment:rose_gilded_mushroom"
+      "type": "neoforge:item_exists",
+      "item": "rosegoldequipment:rose_gilded_mushroom"
     }
   ],
   "type": "minecraft:crafting_shapeless",

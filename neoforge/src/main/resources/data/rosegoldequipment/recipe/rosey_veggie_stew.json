@@ -1,8 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:registered",
-      "value": "rosegoldequipment:rosey_beetroot_stew"
+      "type": "neoforge:item_exists",
+      "item": "rosegoldequipment:rosey_beetroot_stew"
     }
   ],
   "type": "minecraft:crafting_shapeless",

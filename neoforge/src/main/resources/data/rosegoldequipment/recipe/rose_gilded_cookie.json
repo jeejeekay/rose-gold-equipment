@@ -1,8 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:registered",
-      "value": "rosegoldequipment:rose_gilded_cookie"
+      "type": "neoforge:item_exists",
+      "item": "rosegoldequipment:rose_gilded_cookie"
     }
   ],
   "type": "minecraft:crafting_shaped",
