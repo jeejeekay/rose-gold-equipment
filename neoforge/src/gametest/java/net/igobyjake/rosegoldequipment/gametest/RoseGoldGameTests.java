@@ -1,7 +1,7 @@
 package net.igobyjake.rosegoldequipment.gametest;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -21,7 +21,7 @@ public class RoseGoldGameTests {
         });
     }
 
-    private static Identifier id(String name) {
-        return Identifier.fromNamespaceAndPath("rosegoldequipment", name);
+    private static ResourceLocation id(String name) {
+        return ResourceLocation.fromNamespaceAndPath("rosegoldequipment", name);
     }
 }

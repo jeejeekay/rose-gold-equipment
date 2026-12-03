@@ -7,13 +7,13 @@ import net.igobyjake.rosegoldequipment.block.ModBlocks;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
 public class ModItemGroups {
     public static final CreativeModeTab ROSE_GOLD_ITEMS_GROUP = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
-            Identifier.fromNamespaceAndPath(rosegoldequipment.MOD_ID, "rose_gold_group"),
+            ResourceLocation.fromNamespaceAndPath(rosegoldequipment.MOD_ID, "rose_gold_group"),
             FabricItemGroup.builder().icon(() -> new ItemStack(ModItems.ROSE_GOLD_INGOT))
                     .title(Component.translatable("itemgroup.rosegoldequipment.rose_gold_group"))
                     .displayItems((parameters, output) -> {
@@ -31,7 +31,6 @@ public class ModItemGroups {
                         }
 
                         output.accept(ModItems.ROSE_GOLDEN_SWORD);
-                        output.accept(ModItems.ROSE_GOLDEN_SPEAR);
                         output.accept(ModItems.ROSE_GOLDEN_PICKAXE);
                         output.accept(ModItems.ROSE_GOLDEN_SHOVEL);
                         output.accept(ModItems.ROSE_GOLDEN_AXE);

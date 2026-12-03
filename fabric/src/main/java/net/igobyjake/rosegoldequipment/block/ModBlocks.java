@@ -5,7 +5,7 @@ import net.igobyjake.rosegoldequipment.rosegoldequipment;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -31,7 +31,7 @@ public class ModBlocks {
             properties -> new TrapDoorBlock(BlockSetType.COPPER, properties.strength(2f).requiresCorrectToolForDrops().noOcclusion()));
 
     private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function) {
-        Identifier id = Identifier.fromNamespaceAndPath(rosegoldequipment.MOD_ID, name);
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(rosegoldequipment.MOD_ID, name);
         Block block = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id)));
         Registry.register(BuiltInRegistries.ITEM, id, new BlockItem(block,
                 new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id))));

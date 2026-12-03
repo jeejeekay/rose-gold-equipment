@@ -16,7 +16,7 @@ public final class RgeConfig {
     public static final double MAX_BONUS_ATTACK_DAMAGE = 50.0;
 
     /**
-     * Extra attack damage for every rose golden tool (sword, spear jab, pickaxe, shovel, axe, hoe).
+     * Extra attack damage for every rose golden tool (sword, pickaxe, shovel, axe, hoe).
      * 0 = normal (sword 6, like iron). 1 = sword 7 (diamond), 2 = sword 8 (netherite).
      */
     public static double bonusAttackDamage = DEFAULT_BONUS_ATTACK_DAMAGE;

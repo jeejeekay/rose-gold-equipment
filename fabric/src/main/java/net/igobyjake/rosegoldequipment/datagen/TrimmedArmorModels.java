@@ -8,7 +8,7 @@ import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.select.TrimMaterialProperty;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
@@ -29,9 +29,9 @@ import java.util.List;
 public final class TrimmedArmorModels {
     private TrimmedArmorModels() {}
 
-    public static void generate(ItemModelGenerators generators, Item armor, Identifier slotTrimPrefix) {
-        Identifier modelLocation = ModelLocationUtils.getModelLocation(armor);
-        Identifier itemTexture = TextureMapping.getItemTexture(armor);
+    public static void generate(ItemModelGenerators generators, Item armor, ResourceLocation slotTrimPrefix) {
+        ResourceLocation modelLocation = ModelLocationUtils.getModelLocation(armor);
+        ResourceLocation itemTexture = TextureMapping.getItemTexture(armor);
 
         List<SelectItemModel.SwitchCase<ResourceKey<TrimMaterial>>> cases = new ArrayList<>();
         for (ItemModelGenerators.TrimMaterialData material : ItemModelGenerators.TRIM_MATERIAL_MODELS) {
@@ -48,9 +48,9 @@ public final class TrimmedArmorModels {
     }
 
     private static SelectItemModel.SwitchCase<ResourceKey<TrimMaterial>> trimCase(
-            ItemModelGenerators generators, Identifier modelLocation, Identifier itemTexture,
-            Identifier slotTrimPrefix, String suffix, ResourceKey<TrimMaterial> material) {
-        Identifier trimModel = modelLocation.withSuffix("_" + suffix + "_trim");
+            ItemModelGenerators generators, ResourceLocation modelLocation, ResourceLocation itemTexture,
+            ResourceLocation slotTrimPrefix, String suffix, ResourceKey<TrimMaterial> material) {
+        ResourceLocation trimModel = modelLocation.withSuffix("_" + suffix + "_trim");
         generators.generateLayeredItem(trimModel, itemTexture, slotTrimPrefix.withSuffix("_" + suffix));
         return ItemModelUtils.when(material, ItemModelUtils.plainModel(trimModel));
     }

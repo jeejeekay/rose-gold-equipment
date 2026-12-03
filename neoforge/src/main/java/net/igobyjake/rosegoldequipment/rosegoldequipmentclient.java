@@ -8,7 +8,7 @@ import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
@@ -25,7 +25,7 @@ public class rosegoldequipmentclient {
         // Options -> Resource Packs. To make it on by default, there is no simple switch here -
         // 'true' below would force it on with no way to turn it off.
         modBus.addListener(AddPackFindersEvent.class, event -> event.addPackFinders(
-                Identifier.fromNamespaceAndPath(rosegoldequipment.MOD_ID, "resourcepacks/wooden_handles"),
+                ResourceLocation.fromNamespaceAndPath(rosegoldequipment.MOD_ID, "resourcepacks/wooden_handles"),
                 PackType.CLIENT_RESOURCES,
                 Component.translatable("resourcepack.rosegoldequipment.wooden_handles"),
                 PackSource.BUILT_IN, false, Pack.Position.TOP));

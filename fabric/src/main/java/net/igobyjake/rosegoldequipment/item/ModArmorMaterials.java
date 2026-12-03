@@ -4,7 +4,7 @@ import net.igobyjake.rosegoldequipment.config.RgeConfig;
 import net.igobyjake.rosegoldequipment.rosegoldequipment;
 import net.igobyjake.rosegoldequipment.util.ModTags;
 import net.minecraft.core.Registry;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Util;
@@ -15,8 +15,8 @@ import net.minecraft.world.item.equipment.EquipmentAsset;
 import java.util.EnumMap;
 
 public class ModArmorMaterials {
-    public static final ResourceKey<? extends Registry<EquipmentAsset>> ROOT_ID = ResourceKey.createRegistryKey(Identifier.withDefaultNamespace("equipment_asset"));
-    public static final ResourceKey<EquipmentAsset> ROSE_GOLD = ResourceKey.create(ROOT_ID, Identifier.fromNamespaceAndPath(rosegoldequipment.MOD_ID, "rose_gold"));
+    public static final ResourceKey<? extends Registry<EquipmentAsset>> ROOT_ID = ResourceKey.createRegistryKey(ResourceLocation.withDefaultNamespace("equipment_asset"));
+    public static final ResourceKey<EquipmentAsset> ROSE_GOLD = ResourceKey.create(ROOT_ID, ResourceLocation.fromNamespaceAndPath(rosegoldequipment.MOD_ID, "rose_gold"));
 
     public static final ArmorMaterial ROSE_GOLD_ARMOR_MATERIAL = new ArmorMaterial(RgeConfig.armorDurabilityMultiplier(),   // 20 (33 with rose_diamonds)
            

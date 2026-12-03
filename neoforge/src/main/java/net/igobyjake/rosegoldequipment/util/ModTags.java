@@ -1,7 +1,7 @@
 package net.igobyjake.rosegoldequipment.util;
 
 import net.igobyjake.rosegoldequipment.rosegoldequipment;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -14,7 +14,7 @@ public class ModTags {
         public static final TagKey<Block> INCORRECT_FOR_ROSE_GOLD_TOOL = createTag("incorrect_for_rose_gold_tool");
 
         private static TagKey<Block> createTag(String name) {
-            return BlockTags.create(Identifier.fromNamespaceAndPath(rosegoldequipment.MOD_ID, name));
+            return BlockTags.create(ResourceLocation.fromNamespaceAndPath(rosegoldequipment.MOD_ID, name));
         }
     }
 
@@ -23,7 +23,7 @@ public class ModTags {
         public static final TagKey<Item> ROSE_GOLD_REPAIRABLE = createTag("rose_gold_repairable");
 
         private static TagKey<Item> createTag(String name) {
-            return ItemTags.create(Identifier.fromNamespaceAndPath(rosegoldequipment.MOD_ID, name));
+            return ItemTags.create(ResourceLocation.fromNamespaceAndPath(rosegoldequipment.MOD_ID, name));
         }
     }
 }

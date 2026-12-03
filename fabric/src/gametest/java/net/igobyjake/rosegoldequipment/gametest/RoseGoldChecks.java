@@ -6,7 +6,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.TextColor;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.effect.MobEffect;
@@ -47,13 +47,13 @@ public final class RoseGoldChecks {
     private RoseGoldChecks() {}
 
     static Item item(String name) {
-        Item item = BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD, name));
+        Item item = BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath(MOD, name));
         if (item == null || item == Items.AIR) throw new IllegalStateException("missing item " + MOD + ":" + name);
         return item;
     }
 
     static Block block(String name) {
-        Block block = BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(MOD, name));
+        Block block = BuiltInRegistries.BLOCK.getValue(ResourceLocation.fromNamespaceAndPath(MOD, name));
         if (block == null || block == Blocks.AIR) throw new IllegalStateException("missing block " + MOD + ":" + name);
         return block;
     }
@@ -62,7 +62,7 @@ public final class RoseGoldChecks {
 
     /** The trim material is registered and its tooltip text is light rose gold. */
     public static void trimMaterial(GameTestHelper h) {
-        ResourceKey<TrimMaterial> key = ResourceKey.create(Registries.TRIM_MATERIAL, Identifier.fromNamespaceAndPath(MOD, "rose_gold"));
+        ResourceKey<TrimMaterial> key = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(MOD, "rose_gold"));
         var material = h.getLevel().registryAccess().lookupOrThrow(Registries.TRIM_MATERIAL).get(key);
         h.assertTrue(material.isPresent(), "trim material rosegoldequipment:rose_gold is not registered");
         TextColor color = material.get().value().description().getStyle().getColor();
@@ -147,7 +147,7 @@ public final class RoseGoldChecks {
             // not_hungry on: the food items don't exist.
             for (String food : new String[]{"rose_gilded_beetroot", "rosey_beetroot_stew", "rose_gilded_cookie", "rose_gilded_mushroom",
                     "rose_mushroom_omelette", "rose_mushroom_partial", "rose_mushroom_crumbs", "rose_full_jelly", "rose_half_jelly"}) {
-                h.assertTrue(!BuiltInRegistries.ITEM.containsKey(Identifier.fromNamespaceAndPath(MOD, food)), "not_hungry is on but " + food + " exists");
+                h.assertTrue(!BuiltInRegistries.ITEM.containsKey(ResourceLocation.fromNamespaceAndPath(MOD, food)), "not_hungry is on but " + food + " exists");
             }
             h.succeed();
             return;
