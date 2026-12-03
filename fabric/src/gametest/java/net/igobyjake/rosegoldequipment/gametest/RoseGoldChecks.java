@@ -5,6 +5,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
@@ -46,6 +47,11 @@ public final class RoseGoldChecks {
 
     private RoseGoldChecks() {}
 
+    // Before 1.21.11 the GameTest messages are Components.
+    static void check(GameTestHelper h, boolean condition, String message) {
+        h.assertTrue(condition, Component.literal(message));
+    }
+
     static Item item(String name) {
         Item item = BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath(MOD, name));
         if (item == null || item == Items.AIR) throw new IllegalStateException("missing item " + MOD + ":" + name);
@@ -64,17 +70,17 @@ public final class RoseGoldChecks {
     public static void trimMaterial(GameTestHelper h) {
         ResourceKey<TrimMaterial> key = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(MOD, "rose_gold"));
         var material = h.getLevel().registryAccess().lookupOrThrow(Registries.TRIM_MATERIAL).get(key);
-        h.assertTrue(material.isPresent(), "trim material rosegoldequipment:rose_gold is not registered");
+        check(h, material.isPresent(), "trim material rosegoldequipment:rose_gold is not registered");
         TextColor color = material.get().value().description().getStyle().getColor();
-        h.assertTrue(color != null && color.getValue() == 0xFFBBB6, "trim text colour should be #FFBBB6 but is " + color);
+        check(h, color != null && color.getValue() == 0xFFBBB6, "trim text colour should be #FFBBB6 but is " + color);
         h.succeed();
     }
 
     /** Rose gold works in the smithing table on rose gold AND vanilla armor (incl. leather, turtle). */
     public static void trimSmithing(GameTestHelper h) {
         ItemStack ingot = new ItemStack(item("rose_gold_ingot"));
-        h.assertTrue(ingot.has(DataComponents.PROVIDES_TRIM_MATERIAL), "rose gold ingot does not provide a trim material");
-        h.assertTrue(ingot.is(ItemTags.TRIM_MATERIALS), "rose gold ingot is not in #minecraft:trim_materials");
+        check(h, ingot.has(DataComponents.PROVIDES_TRIM_MATERIAL), "rose gold ingot does not provide a trim material");
+        check(h, ingot.is(ItemTags.TRIM_MATERIALS), "rose gold ingot is not in #minecraft:trim_materials");
 
         ItemStack template = new ItemStack(Items.COAST_ARMOR_TRIM_SMITHING_TEMPLATE);
         List<Item> armors = List.of(item("rose_golden_helmet"), item("rose_golden_chestplate"), item("rose_golden_leggings"),
@@ -84,13 +90,13 @@ public final class RoseGoldChecks {
             boolean matches = h.getLevel().recipeAccess().getRecipeFor(RecipeType.SMITHING,
                     new SmithingRecipeInput(template, new ItemStack(armor), ingot), h.getLevel(),
                     (ResourceKey<Recipe<?>>) null).isPresent();
-            h.assertTrue(matches, "no smithing trim recipe for " + armor + " + rose gold ingot");
+            check(h, matches, "no smithing trim recipe for " + armor + " + rose gold ingot");
         }
         // Vanilla materials still trim rose gold armor.
         boolean diamondOnRoseGold = h.getLevel().recipeAccess().getRecipeFor(RecipeType.SMITHING,
                 new SmithingRecipeInput(template, new ItemStack(item("rose_golden_chestplate")), new ItemStack(Items.DIAMOND)),
                 h.getLevel(), (ResourceKey<Recipe<?>>) null).isPresent();
-        h.assertTrue(diamondOnRoseGold, "rose gold chestplate can't be trimmed with diamond");
+        check(h, diamondOnRoseGold, "rose gold chestplate can't be trimmed with diamond");
         h.succeed();
     }
 
@@ -108,9 +114,9 @@ public final class RoseGoldChecks {
         for (String name : new String[]{"rose_gold_block", "raw_rose_gold_block", "rose_gold_trapdoor"}) {
             Block block = block(name);
             BlockState state = block.defaultBlockState();
-            h.assertTrue(iron.isCorrectToolForDrops(state), name + ": iron pickaxe is not the correct tool");
+            check(h, iron.isCorrectToolForDrops(state), name + ": iron pickaxe is not the correct tool");
             List<ItemStack> drops = Block.getDrops(state, h.getLevel(), pos, null, null, iron);
-            h.assertTrue(drops.size() == 1 && drops.get(0).is(block.asItem()), name + " should drop itself, dropped " + drops);
+            check(h, drops.size() == 1 && drops.get(0).is(block.asItem()), name + " should drop itself, dropped " + drops);
             if (!name.contains("trapdoor")) {
                 h.assertFalse(stone.isCorrectToolForDrops(state), name + " should need an iron pickaxe");
             }
@@ -118,11 +124,11 @@ public final class RoseGoldChecks {
         Block door = block("rose_gold_door");
         BlockState lower = door.defaultBlockState().setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER);
         BlockState upper = door.defaultBlockState().setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER);
-        h.assertTrue(iron.isCorrectToolForDrops(lower), "door: iron pickaxe is not the correct tool");
+        check(h, iron.isCorrectToolForDrops(lower), "door: iron pickaxe is not the correct tool");
         List<ItemStack> lowerDrops = Block.getDrops(lower, h.getLevel(), pos, null, null, iron);
         List<ItemStack> upperDrops = Block.getDrops(upper, h.getLevel(), pos.above(), null, null, iron);
-        h.assertTrue(lowerDrops.size() == 1 && lowerDrops.get(0).getCount() == 1, "door bottom should drop 1 door, dropped " + lowerDrops);
-        h.assertTrue(upperDrops.isEmpty(), "door top should drop nothing, dropped " + upperDrops);
+        check(h, lowerDrops.size() == 1 && lowerDrops.get(0).getCount() == 1, "door bottom should drop 1 door, dropped " + lowerDrops);
+        check(h, upperDrops.isEmpty(), "door top should drop nothing, dropped " + upperDrops);
         h.succeed();
     }
 
@@ -131,13 +137,13 @@ public final class RoseGoldChecks {
     private static ItemStack eat(GameTestHelper h, Player player, String food) {
         ItemStack stack = new ItemStack(item(food));
         FoodProperties props = stack.get(DataComponents.FOOD);
-        h.assertTrue(props != null && props.canAlwaysEat(), food + " should be edible even when full");
+        check(h, props != null && props.canAlwaysEat(), food + " should be edible even when full");
         return stack.finishUsingItem(h.getLevel(), player);
     }
 
     private static void effect(GameTestHelper h, Player player, Holder<MobEffect> effect, int amplifier, String food) {
         MobEffectInstance inst = player.getEffect(effect);
-        h.assertTrue(inst != null && inst.getAmplifier() == amplifier,
+        check(h, inst != null && inst.getAmplifier() == amplifier,
                 food + " should give " + effect.getRegisteredName() + " level " + (amplifier + 1) + ", got " + inst);
     }
 
@@ -147,7 +153,7 @@ public final class RoseGoldChecks {
             // not_hungry on: the food items don't exist.
             for (String food : new String[]{"rose_gilded_beetroot", "rosey_beetroot_stew", "rose_gilded_cookie", "rose_gilded_mushroom",
                     "rose_mushroom_omelette", "rose_mushroom_partial", "rose_mushroom_crumbs", "rose_full_jelly", "rose_half_jelly"}) {
-                h.assertTrue(!BuiltInRegistries.ITEM.containsKey(ResourceLocation.fromNamespaceAndPath(MOD, food)), "not_hungry is on but " + food + " exists");
+                check(h, !BuiltInRegistries.ITEM.containsKey(ResourceLocation.fromNamespaceAndPath(MOD, food)), "not_hungry is on but " + food + " exists");
             }
             h.succeed();
             return;
@@ -163,21 +169,21 @@ public final class RoseGoldChecks {
         effect(h, p, MobEffects.STRENGTH, 1, "rosey_beetroot_stew");
         effect(h, p, MobEffects.HASTE, 1, "rosey_beetroot_stew");
         effect(h, p, MobEffects.REGENERATION, 1, "rosey_beetroot_stew");
-        h.assertTrue(left.is(Items.BOWL), "stew should leave a bowl, left " + left);
+        check(h, left.is(Items.BOWL), "stew should leave a bowl, left " + left);
         p.removeAllEffects();
 
         left = eat(h, p, "rose_mushroom_omelette");
         effect(h, p, MobEffects.HASTE, 1, "rose_mushroom_omelette");
-        h.assertTrue(left.is(item("rose_mushroom_partial")), "omelette should leave a partial omelette, left " + left);
+        check(h, left.is(item("rose_mushroom_partial")), "omelette should leave a partial omelette, left " + left);
         left = eat(h, p, "rose_mushroom_partial");
-        h.assertTrue(left.is(item("rose_mushroom_crumbs")), "partial should leave crumbs, left " + left);
+        check(h, left.is(item("rose_mushroom_crumbs")), "partial should leave crumbs, left " + left);
         left = eat(h, p, "rose_mushroom_crumbs");
-        h.assertTrue(left.is(Items.BOWL), "crumbs should leave a bowl, left " + left);
+        check(h, left.is(Items.BOWL), "crumbs should leave a bowl, left " + left);
         p.removeAllEffects();
 
         left = eat(h, p, "rose_full_jelly");
         effect(h, p, MobEffects.SPEED, 1, "rose_full_jelly");
-        h.assertTrue(left.is(item("rose_half_jelly")), "full jelly should leave half jelly, left " + left);
+        check(h, left.is(item("rose_half_jelly")), "full jelly should leave half jelly, left " + left);
         p.removeAllEffects();
 
         eat(h, p, "rose_gilded_cookie");
