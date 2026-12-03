@@ -25,10 +25,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.RAW_ROSE_GOLD);
 
                         if (!RgeConfig.notHungry) {   // the not_hungry setting leaves the foods out
-                            output.accept(ModItems.ROSE_MUSHROOM_CRUMBS);
-                            output.accept(ModItems.ROSE_MUSHROOM_PARTIAL);
                             output.accept(ModItems.ROSE_MUSHROOM_OMELETTE);
-                            output.accept(ModItems.ROSE_HALF_JELLY);
                             output.accept(ModItems.ROSE_FULL_JELLY);
                             output.accept(ModItems.ROSE_GILDED_BEETROOT);
                             output.accept(ModItems.ROSE_GILDED_COOKIE);
