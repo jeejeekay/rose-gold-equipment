@@ -1,7 +1,6 @@
 {
   "pack": {
     "description": "Rose gold tools with normal wooden handles",
-    "min_format": 69,
-    "max_format": 69
+    "pack_format": 64
   }
 }
