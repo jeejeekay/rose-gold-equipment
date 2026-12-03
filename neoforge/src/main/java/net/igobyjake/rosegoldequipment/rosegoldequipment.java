@@ -12,13 +12,14 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PathPackResources;
+import net.neoforged.fml.ModList;
+import java.nio.file.Path;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
@@ -42,11 +43,16 @@ public class rosegoldequipment {
         // Optional resource pack shipped inside the jar (src/main/resources/resourcepacks/wooden_handles):
         // rose gold tools with normal brown wooden handles. Off by default; players turn it on in
         // Options -> Resource Packs.
-        modEventBus.addListener(AddPackFindersEvent.class, event -> event.addPackFinders(
-                new ResourceLocation(MOD_ID, "resourcepacks/wooden_handles"),
-                PackType.CLIENT_RESOURCES,
-                Component.translatable("resourcepack.rosegoldequipment.wooden_handles"),
-                PackSource.BUILT_IN, false, Pack.Position.TOP));
+        modEventBus.addListener(AddPackFindersEvent.class, rosegoldequipment::addWoodenHandlesPack);
+    }
+
+    private static void addWoodenHandlesPack(AddPackFindersEvent event) {
+        if (event.getPackType() != PackType.CLIENT_RESOURCES) return;
+        Path path = ModList.get().getModFileById(MOD_ID).getFile().findResource("resourcepacks/wooden_handles");
+        Pack pack = Pack.readMetaAndCreate("builtin/" + MOD_ID + "_wooden_handles",
+                Component.translatable("resourcepack.rosegoldequipment.wooden_handles"), false,
+                new PathPackResources.PathResourcesSupplier(path, true), PackType.CLIENT_RESOURCES, Pack.Position.TOP, PackSource.BUILT_IN);
+        if (pack != null) event.addRepositorySource(packs -> packs.accept(pack));
     }
 
     // Also list the basics in the vanilla tabs (same as the Fabric version).
@@ -62,7 +68,7 @@ public class rosegoldequipment {
         }
     }
 
-    @EventBusSubscriber(modid = MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+    @Mod.EventBusSubscriber(modid = MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static class ClientModEvents {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
