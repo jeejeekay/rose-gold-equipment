@@ -118,7 +118,7 @@ public final class RoseGoldChecks {
             List<ItemStack> drops = Block.getDrops(state, h.getLevel(), pos, null, null, iron);
             check(h, drops.size() == 1 && drops.get(0).is(block.asItem()), name + " should drop itself, dropped " + drops);
             if (!name.contains("trapdoor")) {
-                h.assertFalse(stone.isCorrectToolForDrops(state), name + " should need an iron pickaxe");
+                check(h, !stone.isCorrectToolForDrops(state), name + " should need an iron pickaxe");
             }
         }
         Block door = block("rose_gold_door");
