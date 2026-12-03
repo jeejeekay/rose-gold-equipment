@@ -6,7 +6,7 @@ import net.igobyjake.rosegoldequipment.block.ModBlocks;
 import net.igobyjake.rosegoldequipment.item.ModCreativeModeTabs;
 import net.igobyjake.rosegoldequipment.item.ModItems;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -52,8 +52,8 @@ public class rosegoldequipment {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
             // Doors/trapdoors have see-through pixels. (From 26.1 on, Minecraft works this out by itself.)
-            ItemBlockRenderTypes.setRenderLayer(ModBlocks.ROSE_GOLD_DOOR.get(), ChunkSectionLayer.CUTOUT);
-            ItemBlockRenderTypes.setRenderLayer(ModBlocks.ROSE_GOLD_TRAPDOOR.get(), ChunkSectionLayer.CUTOUT);
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.ROSE_GOLD_DOOR.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.ROSE_GOLD_TRAPDOOR.get(), RenderType.cutout());
         }
     }
 }

@@ -20,16 +20,13 @@
 		"modmenu": [
 			"net.igobyjake.rosegoldequipment.config.ModMenuIntegration"
 		],
-		"fabric-datagen": [
-			"net.igobyjake.rosegoldequipment.rosegoldequipmentdatagenerator"
-		],
 		"client": [
 			"net.igobyjake.rosegoldequipment.rosegoldequipmentclient"
 		]
 	},
 	"depends": {
 		"fabricloader": ">=0.17.0",
-		"minecraft": ">=1.21.6 <1.21.9",
+		"minecraft": "~1.21.5",
 		"java": ">=21",
 		"fabric-api": "*"
 	},

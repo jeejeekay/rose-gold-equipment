@@ -26,10 +26,6 @@ repositories {
 }
 
 fabricApi {
-	configureDataGeneration() {
-		client = true
-	}
-
 	// Automated tests: src/gametest (a separate test-only mod, never in the release jar).
 	// They run as part of ./gradlew build, or on their own with ./gradlew runGameTest.
 	configureTests {
@@ -99,3 +95,5 @@ publishing {
 		// retrieving dependencies.
 	}
 }
+// Files made by the data generator on newer versions, kept as normal resources here.
+sourceSets.main.resources { srcDir 'src/main/generated' }
