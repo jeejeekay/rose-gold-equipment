@@ -24,10 +24,10 @@ public class ModBlocks {
 
     // Rose gold door/trapdoor: metal sounds. Their material is HEAVY_METAL, not METAL, because
     // before 1.20 METAL doors and trapdoors can only be opened with redstone.
-    public static final BlockSetType ROSE_GOLD_SET = BlockSetType.register(new BlockSetType("rosegoldequipment_rose_gold", SoundType.COPPER,
+    public static final BlockSetType ROSE_GOLD_SET = new BlockSetType("rosegoldequipment_rose_gold", SoundType.COPPER,
             SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN,
             SoundEvents.METAL_PRESSURE_PLATE_CLICK_OFF, SoundEvents.METAL_PRESSURE_PLATE_CLICK_ON,
-            SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON));
+            SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
 
     public static final RegistryObject<Block> ROSE_GOLD_BLOCK = registerBlock("rose_gold_block",
             () -> new Block(BlockBehaviour.Properties.of(Material.METAL).strength(2f).requiresCorrectToolForDrops().sound(SoundType.COPPER)));
