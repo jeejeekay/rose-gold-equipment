@@ -2,12 +2,14 @@ package net.igobyjake.rosegoldequipment.item;
 
 import net.igobyjake.rosegoldequipment.config.RgeConfig;
 import net.igobyjake.rosegoldequipment.rosegoldequipment;
-import net.igobyjake.rosegoldequipment.trim.ModTrimMaterials;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -19,9 +21,9 @@ public class ModItems {
     // With not_hungry on, the food fields below exist but are never filled in: don't call .get() on them.
     public static final DeferredRegister.Items FOODS = DeferredRegister.createItems(rosegoldequipment.MOD_ID);
 
-    // trimMaterial(...) is what lets the ingot be used in a smithing table to trim armor.
+    // The ingot is a trim material through data/rosegoldequipment/trim_material/rose_gold.json and #minecraft:trim_materials.
     public static final DeferredItem<Item> ROSE_GOLD_INGOT = ITEMS.registerItem("rose_gold_ingot",
-            properties -> new Item(properties.trimMaterial(ModTrimMaterials.ROSE_GOLD)));
+            Item::new);
     public static final DeferredItem<Item> ROSE_GOLD_NUGGET = ITEMS.registerItem("rose_gold_nugget", Item::new);
     public static final DeferredItem<Item> RAW_ROSE_GOLD = ITEMS.registerItem("raw_rose_gold", Item::new);
 
@@ -55,10 +57,10 @@ public class ModItems {
                     .usingConvertsTo(ROSE_HALF_JELLY.get())));
 
     // ---- Tools ----
-    public static final DeferredItem<Item> ROSE_GOLDEN_SWORD = ITEMS.registerItem("rose_golden_sword",
-            properties -> new Item(properties.sword(ModToolTiers.ROSE_GOLD, 4.0F, -2.4F)));
-    public static final DeferredItem<Item> ROSE_GOLDEN_PICKAXE = ITEMS.registerItem("rose_golden_pickaxe",
-            properties -> new Item(properties.pickaxe(ModToolTiers.ROSE_GOLD, 2.0F, -2.8F)));
+    public static final DeferredItem<SwordItem> ROSE_GOLDEN_SWORD = ITEMS.registerItem("rose_golden_sword",
+            properties -> new SwordItem(ModToolTiers.ROSE_GOLD, 4.0F, -2.4F, properties));
+    public static final DeferredItem<PickaxeItem> ROSE_GOLDEN_PICKAXE = ITEMS.registerItem("rose_golden_pickaxe",
+            properties -> new PickaxeItem(ModToolTiers.ROSE_GOLD, 2.0F, -2.8F, properties));
     public static final DeferredItem<ShovelItem> ROSE_GOLDEN_SHOVEL = ITEMS.registerItem("rose_golden_shovel",
             properties -> new ShovelItem(ModToolTiers.ROSE_GOLD, 2.5F, -3.0F, properties));
     public static final DeferredItem<AxeItem> ROSE_GOLDEN_AXE = ITEMS.registerItem("rose_golden_axe",
@@ -67,14 +69,14 @@ public class ModItems {
             properties -> new HoeItem(ModToolTiers.ROSE_GOLD, -1.0F, -1.0F, properties));
 
     // ---- Armor ----
-    public static final DeferredItem<Item> ROSE_GOLDEN_HELMET = ITEMS.registerItem("rose_golden_helmet",
-            properties -> new Item(properties.humanoidArmor(ModArmorMaterials.ROSE_GOLD_ARMOR_MATERIAL, ArmorType.HELMET)));
-    public static final DeferredItem<Item> ROSE_GOLDEN_CHESTPLATE = ITEMS.registerItem("rose_golden_chestplate",
-            properties -> new Item(properties.humanoidArmor(ModArmorMaterials.ROSE_GOLD_ARMOR_MATERIAL, ArmorType.CHESTPLATE)));
-    public static final DeferredItem<Item> ROSE_GOLDEN_LEGGINGS = ITEMS.registerItem("rose_golden_leggings",
-            properties -> new Item(properties.humanoidArmor(ModArmorMaterials.ROSE_GOLD_ARMOR_MATERIAL, ArmorType.LEGGINGS)));
-    public static final DeferredItem<Item> ROSE_GOLDEN_BOOTS = ITEMS.registerItem("rose_golden_boots",
-            properties -> new Item(properties.humanoidArmor(ModArmorMaterials.ROSE_GOLD_ARMOR_MATERIAL, ArmorType.BOOTS)));
+    public static final DeferredItem<ArmorItem> ROSE_GOLDEN_HELMET = ITEMS.registerItem("rose_golden_helmet",
+            properties -> new ArmorItem(ModArmorMaterials.ROSE_GOLD_ARMOR_MATERIAL, ArmorType.HELMET, properties));
+    public static final DeferredItem<ArmorItem> ROSE_GOLDEN_CHESTPLATE = ITEMS.registerItem("rose_golden_chestplate",
+            properties -> new ArmorItem(ModArmorMaterials.ROSE_GOLD_ARMOR_MATERIAL, ArmorType.CHESTPLATE, properties));
+    public static final DeferredItem<ArmorItem> ROSE_GOLDEN_LEGGINGS = ITEMS.registerItem("rose_golden_leggings",
+            properties -> new ArmorItem(ModArmorMaterials.ROSE_GOLD_ARMOR_MATERIAL, ArmorType.LEGGINGS, properties));
+    public static final DeferredItem<ArmorItem> ROSE_GOLDEN_BOOTS = ITEMS.registerItem("rose_golden_boots",
+            properties -> new ArmorItem(ModArmorMaterials.ROSE_GOLD_ARMOR_MATERIAL, ArmorType.BOOTS, properties));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

@@ -5,7 +5,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
@@ -47,9 +46,8 @@ public final class RoseGoldChecks {
 
     private RoseGoldChecks() {}
 
-    // Before 1.21.11 the GameTest messages are Components.
     static void check(GameTestHelper h, boolean condition, String message) {
-        h.assertTrue(condition, Component.literal(message));
+        h.assertTrue(condition, message);
     }
 
     static Item item(String name) {
@@ -79,7 +77,6 @@ public final class RoseGoldChecks {
     /** Rose gold works in the smithing table on rose gold AND vanilla armor (incl. leather, turtle). */
     public static void trimSmithing(GameTestHelper h) {
         ItemStack ingot = new ItemStack(item("rose_gold_ingot"));
-        check(h, ingot.has(DataComponents.PROVIDES_TRIM_MATERIAL), "rose gold ingot does not provide a trim material");
         check(h, ingot.is(ItemTags.TRIM_MATERIALS), "rose gold ingot is not in #minecraft:trim_materials");
 
         ItemStack template = new ItemStack(Items.COAST_ARMOR_TRIM_SMITHING_TEMPLATE);
@@ -162,18 +159,18 @@ public final class RoseGoldChecks {
         ItemStack left;
 
         eat(h, p, "rose_gilded_beetroot");
-        effect(h, p, MobEffects.STRENGTH, 0, "rose_gilded_beetroot");
+        effect(h, p, MobEffects.DAMAGE_BOOST, 0, "rose_gilded_beetroot");
         p.removeAllEffects();
 
         left = eat(h, p, "rosey_beetroot_stew");
-        effect(h, p, MobEffects.STRENGTH, 1, "rosey_beetroot_stew");
-        effect(h, p, MobEffects.HASTE, 1, "rosey_beetroot_stew");
+        effect(h, p, MobEffects.DAMAGE_BOOST, 1, "rosey_beetroot_stew");
+        effect(h, p, MobEffects.DIG_SPEED, 1, "rosey_beetroot_stew");
         effect(h, p, MobEffects.REGENERATION, 1, "rosey_beetroot_stew");
         check(h, left.is(Items.BOWL), "stew should leave a bowl, left " + left);
         p.removeAllEffects();
 
         left = eat(h, p, "rose_mushroom_omelette");
-        effect(h, p, MobEffects.HASTE, 1, "rose_mushroom_omelette");
+        effect(h, p, MobEffects.DIG_SPEED, 1, "rose_mushroom_omelette");
         check(h, left.is(item("rose_mushroom_partial")), "omelette should leave a partial omelette, left " + left);
         left = eat(h, p, "rose_mushroom_partial");
         check(h, left.is(item("rose_mushroom_crumbs")), "partial should leave crumbs, left " + left);
@@ -182,12 +179,12 @@ public final class RoseGoldChecks {
         p.removeAllEffects();
 
         left = eat(h, p, "rose_full_jelly");
-        effect(h, p, MobEffects.SPEED, 1, "rose_full_jelly");
+        effect(h, p, MobEffects.MOVEMENT_SPEED, 1, "rose_full_jelly");
         check(h, left.is(item("rose_half_jelly")), "full jelly should leave half jelly, left " + left);
         p.removeAllEffects();
 
         eat(h, p, "rose_gilded_cookie");
-        effect(h, p, MobEffects.SPEED, 0, "rose_gilded_cookie");
+        effect(h, p, MobEffects.MOVEMENT_SPEED, 0, "rose_gilded_cookie");
         eat(h, p, "rose_gilded_mushroom");
         eat(h, p, "rose_half_jelly");
         h.succeed();

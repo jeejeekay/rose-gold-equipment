@@ -1,27 +1,26 @@
 package net.igobyjake.rosegoldequipment.gametest;
 
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-// Registers each check as a test function. The tests themselves (which function, how long
-// it may take, which structure) are the JSON files in src/gametest/resources/data/rosegoldequipment/test_instance/.
-// Run them with ./gradlew runGameTestServer. The checks are in RoseGoldChecks.
-@EventBusSubscriber(modid = "rosegoldequipment")
+// NeoForge finds this class through @GameTestHolder. Each test runs in an empty 1x1x1 structure
+// (src/gametest/resources/data/rosegoldequipment/structure/empty.nbt). Run with ./gradlew runGameTestServer.
+// The checks themselves are in RoseGoldChecks.
+@GameTestHolder("rosegoldequipment")
+@PrefixGameTestTemplate(false)
 public class RoseGoldGameTests {
-    @SubscribeEvent
-    public static void registerTests(RegisterEvent event) {
-        event.register(Registries.TEST_FUNCTION, helper -> {
-            helper.register(id("trim_material"), RoseGoldChecks::trimMaterial);
-            helper.register(id("trim_smithing"), RoseGoldChecks::trimSmithing);
-            helper.register(id("block_drops"), RoseGoldChecks::blockDrops);
-            helper.register(id("foods"), RoseGoldChecks::foods);
-        });
-    }
+    @GameTest(template = "empty")
+    public static void trimMaterial(GameTestHelper helper) { RoseGoldChecks.trimMaterial(helper); }
 
-    private static ResourceLocation id(String name) {
-        return ResourceLocation.fromNamespaceAndPath("rosegoldequipment", name);
-    }
+    @GameTest(template = "empty")
+    public static void trimSmithing(GameTestHelper helper) { RoseGoldChecks.trimSmithing(helper); }
+
+    @GameTest(template = "empty")
+    public static void blockDrops(GameTestHelper helper) { RoseGoldChecks.blockDrops(helper); }
+
+    @GameTest(template = "empty")
+    public static void foods(GameTestHelper helper) { RoseGoldChecks.foods(helper); }
+
 }
