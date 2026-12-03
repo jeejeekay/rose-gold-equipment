@@ -1,0 +1,27 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "rosegoldequipment:rose_gilded_cookie"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": {
+      "item": "rosegoldequipment:rose_gold_ingot"
+    },
+    "#": {
+      "item": "minecraft:cookie"
+    }
+  },
+  "pattern": [
+    "###",
+    "#X#",
+    "###"
+  ],
+  "result": {
+    "item": "rosegoldequipment:rose_gilded_cookie",
+    "count": 8
+  }
+}

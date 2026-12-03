@@ -15,7 +15,7 @@ jobs:
       fail-fast: false          # one loader failing doesn't cancel the other
       matrix:
         include:
-          - loader: neoforge
+          - loader: forge
             java: "21"
           - loader: fabric
             java: "25"
@@ -41,7 +41,7 @@ jobs:
       - name: GameTests
         # Automated in-game checks (src/gametest), run headless.
         run: |
-          if [ "${{ matrix.loader }}" = "neoforge" ]; then t=runGameTestServer; else t=runGameTest; fi
+          if [ "${{ matrix.loader }}" != "fabric" ]; then t=runGameTestServer; else t=runGameTest; fi
           bash ../.github/scripts/gradle-run.sh "${{ matrix.loader }} gametests" $t
           echo "::notice title=${{ matrix.loader }} gametests::$(grep -hoE '[0-9]+ (required )?tests? (passed|failed)[^"]*|All [0-9]+ required tests passed[^"]*' $(find . -name latest.log -not -path './build/tmp/*' 2>/dev/null) 2>/dev/null | head -3 | tr '\n' ' ')"
 
@@ -54,7 +54,7 @@ jobs:
           sed -i -E 's/(not_hungry"?[[:space:]]*[=:][[:space:]]*)false/\1true/' "$f"
           grep -n "not_hungry" "$f"
           grep -qE 'not_hungry"?[[:space:]]*[=:][[:space:]]*true' "$f" || { echo "::error::couldn't switch not_hungry on"; exit 1; }
-          if [ "${{ matrix.loader }}" = "neoforge" ]; then t=runGameTestServer; else t=runGameTest; fi
+          if [ "${{ matrix.loader }}" != "fabric" ]; then t=runGameTestServer; else t=runGameTest; fi
           bash ../.github/scripts/gradle-run.sh "${{ matrix.loader }} gametests (not_hungry)" $t
           if grep -hiE "Couldn.t parse|Failed to load|Parsing error" $(find . -name latest.log -not -path './build/tmp/*') | grep -i rosegoldequipment; then
             echo "::error::something failed to load with not_hungry on"; exit 1
