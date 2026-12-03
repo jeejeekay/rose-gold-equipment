@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Util;
+import net.minecraft.Util;
 import net.minecraft.world.item.equipment.trim.MaterialAssetGroup;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
 
@@ -23,7 +23,7 @@ public class ModTrimMaterials {
 
     private static void register(BootstrapContext<TrimMaterial> context, ResourceKey<TrimMaterial> trimKey, Style style) {
         TrimMaterial trimmaterial = new TrimMaterial(MaterialAssetGroup.create("rose_gold"),
-                Component.translatable(Util.makeDescriptionId("trim_material", trimKey.identifier())).withStyle(style));
+                Component.translatable(Util.makeDescriptionId("trim_material", trimKey.location())).withStyle(style));
         context.register(trimKey, trimmaterial);
     }
 }
