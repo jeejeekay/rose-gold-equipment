@@ -52,15 +52,34 @@ normal ones in `textures/item/`); they were made by copying the wood pixels from
 
 ## Branches = Minecraft versions
 
-| Branch                | Minecraft | NeoForge   | Fabric API     | Java | Status |
-|-----------------------|-----------|------------|----------------|------|--------|
-| `mc/1.21.11`          | 1.21.11   | 21.11.48   | 0.141.6        | 21   | builds + automated tests pass; needs visual check |
-| `mc/26.1`             | 26.1.2    | 26.1.2.125 | 0.155.3        | 25   | builds + automated tests pass; needs visual check |
-| `mc/26.2`             | 26.2      | 26.2.0.66  | 0.161.0        | 25   | builds + automated tests pass; needs visual check |
-| `mc/26.3`             | 26.3      | 26.3.0.100 | 0.165.2        | 25   | builds + automated tests pass; needs visual check |
-| `archive/1.20-fabric` | 1.20      | –          | –              | 17   | original 2024 code, kept for history |
+One jar per loader per branch. The jar name says the loader and the Minecraft versions it is for, e.g.
+`rosegoldequipment-fabric-mc1.21.9-1.21.10-1.11.0.jar`.
 
-Each branch was made from the one above it, so `git log` on a branch shows its whole story.
+| Branch | NeoForge / Forge jar | Fabric jar | Loader versions | Java |
+|---|---|---|---|---|
+| `mc/1.19.2`  | Forge 1.19-1.19.2    | 1.19-1.19.2    | Forge 43.5.2, Fabric API 0.77.0      | 17 |
+| `mc/1.19.4`  | Forge 1.19.4         | 1.19.4         | Forge 45.4.5, Fabric API 0.87.2      | 17 |
+| `mc/1.20.1`  | Forge 1.20-1.20.1    | 1.20-1.20.1    | Forge 47.4.29, Fabric API 0.92.12    | 17 |
+| `mc/1.20.4`  | NeoForge 1.20.4      | 1.20.3-1.20.4  | NeoForge 20.4.253, Fabric API 0.97.3 | 17 |
+| `mc/1.20.6`  | NeoForge 1.20.6      | 1.20.5-1.20.6  | NeoForge 20.6.144, Fabric API 0.100.8 | 21 |
+| `mc/1.21.1`  | NeoForge 1.21.1      | 1.21-1.21.1    | NeoForge 21.1.268, Fabric API 0.116.18 | 21 |
+| `mc/1.21.3`  | NeoForge 1.21.3      | 1.21.2-1.21.3  | NeoForge 21.3.100, Fabric API 0.114.1 | 21 |
+| `mc/1.21.4`  | NeoForge 1.21.4      | 1.21.4         | NeoForge 21.4.161, Fabric API 0.119.4 | 21 |
+| `mc/1.21.5`  | NeoForge 1.21.5      | 1.21.5         | NeoForge 21.5.101, Fabric API 0.128.2 | 21 |
+| `mc/1.21.8`  | NeoForge 1.21.8      | 1.21.6-1.21.8  | NeoForge 21.8.57, Fabric API 0.136.1  | 21 |
+| `mc/1.21.10` | NeoForge 1.21.10     | 1.21.9-1.21.10 | NeoForge 21.10.64, Fabric API 0.138.4 | 21 |
+| `mc/1.21.11` | NeoForge 1.21.11     | 1.21.11        | NeoForge 21.11.48, Fabric API 0.141.6 | 21 |
+| `mc/26.1`    | NeoForge 26.1        | 26.1           | NeoForge 26.1.2.125, Fabric API 0.155.3 | 25 |
+| `mc/26.2`    | NeoForge 26.2        | 26.2           | NeoForge 26.2.0.66, Fabric API 0.161.0 | 25 |
+| `mc/26.3`    | NeoForge 26.3        | 26.3           | NeoForge 26.3.0.100, Fabric API 0.165.2 | 25 |
+
+All branches have the same items, blocks, foods and settings. Only some versions have:
+the spear (1.21.11+, it's new in that Minecraft version), armor trims (1.20+), and the in-game
+settings screen on NeoForge (21.0+; Fabric has it everywhere with Mod Menu + Cloth Config).
+Before 1.19.3 every rose gold item is in the mod's own creative tab only.
+Every branch builds and passes its automated in-game tests on GitHub; the older ones still need a look in game.
+
+`archive/1.20-fabric` is the original 2024 code, kept for history.
 
 To work on a version: `git switch mc/<version>` (IntelliJ: bottom-right branch menu).
 
