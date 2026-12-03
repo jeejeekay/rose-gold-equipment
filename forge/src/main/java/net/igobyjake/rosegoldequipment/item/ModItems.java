@@ -59,7 +59,7 @@ public class ModItems {
     public static final RegistryObject<AxeItem> ROSE_GOLDEN_AXE = ITEMS.register("rose_golden_axe",
             () -> new AxeItem(ModToolTiers.ROSE_GOLD, 7.0F, -3.1F, ModCreativeModeTabs.props()));
     public static final RegistryObject<HoeItem> ROSE_GOLDEN_HOE = ITEMS.register("rose_golden_hoe",
-            () -> new HoeItem(ModToolTiers.ROSE_GOLD, -1, -1.0F, ModCreativeModeTabs.props()));
+            () -> new HoeItem(ModToolTiers.ROSE_GOLD, -1, -1.0F, ModCreativeModeTabs.props()) {});
 
     // ---- Armor ----
     public static final RegistryObject<ArmorItem> ROSE_GOLDEN_HELMET = armor("rose_golden_helmet", EquipmentSlot.HEAD);

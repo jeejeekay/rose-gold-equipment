@@ -54,7 +54,7 @@ public class ModItems {
     public static final Item ROSE_GOLDEN_AXE = registerItem("rose_golden_axe",
             properties -> new AxeItem(ModToolTiers.ROSE_GOLD, 7.0F, -3.1F, properties));
     public static final Item ROSE_GOLDEN_HOE = registerItem("rose_golden_hoe",
-            properties -> new HoeItem(ModToolTiers.ROSE_GOLD, -1, -1.0F, properties));
+            properties -> new HoeItem(ModToolTiers.ROSE_GOLD, -1, -1.0F, properties) {});
 
     // ---- Armor ----
     public static final Item ROSE_GOLDEN_HELMET = armor("rose_golden_helmet", EquipmentSlot.HEAD);
