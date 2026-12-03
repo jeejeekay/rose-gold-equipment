@@ -20,10 +20,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SmithingRecipeInput;
-import net.minecraft.world.item.equipment.trim.TrimMaterial;
+import net.minecraft.world.item.armortrim.TrimMaterial;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -51,13 +50,13 @@ public final class RoseGoldChecks {
     }
 
     static Item item(String name) {
-        Item item = BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath(MOD, name));
+        Item item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(MOD, name));
         if (item == null || item == Items.AIR) throw new IllegalStateException("missing item " + MOD + ":" + name);
         return item;
     }
 
     static Block block(String name) {
-        Block block = BuiltInRegistries.BLOCK.getValue(ResourceLocation.fromNamespaceAndPath(MOD, name));
+        Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(MOD, name));
         if (block == null || block == Blocks.AIR) throw new IllegalStateException("missing block " + MOD + ":" + name);
         return block;
     }
@@ -84,15 +83,14 @@ public final class RoseGoldChecks {
                 item("rose_golden_boots"), Items.IRON_CHESTPLATE, Items.GOLDEN_HELMET, Items.DIAMOND_LEGGINGS,
                 Items.NETHERITE_BOOTS, Items.CHAINMAIL_HELMET, Items.LEATHER_CHESTPLATE, Items.TURTLE_HELMET);
         for (Item armor : armors) {
-            boolean matches = h.getLevel().recipeAccess().getRecipeFor(RecipeType.SMITHING,
-                    new SmithingRecipeInput(template, new ItemStack(armor), ingot), h.getLevel(),
-                    (ResourceKey<Recipe<?>>) null).isPresent();
+            boolean matches = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.SMITHING,
+                    new SmithingRecipeInput(template, new ItemStack(armor), ingot), h.getLevel()).isPresent();
             check(h, matches, "no smithing trim recipe for " + armor + " + rose gold ingot");
         }
         // Vanilla materials still trim rose gold armor.
-        boolean diamondOnRoseGold = h.getLevel().recipeAccess().getRecipeFor(RecipeType.SMITHING,
+        boolean diamondOnRoseGold = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.SMITHING,
                 new SmithingRecipeInput(template, new ItemStack(item("rose_golden_chestplate")), new ItemStack(Items.DIAMOND)),
-                h.getLevel(), (ResourceKey<Recipe<?>>) null).isPresent();
+                h.getLevel()).isPresent();
         check(h, diamondOnRoseGold, "rose gold chestplate can't be trimmed with diamond");
         h.succeed();
     }

@@ -5,95 +5,82 @@ import net.igobyjake.rosegoldequipment.config.RgeConfig;
 import net.igobyjake.rosegoldequipment.rosegoldequipment;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.equipment.ArmorType;
 
 import java.util.function.Function;
 
 public class ModItems {
     // The ingot is a trim material through data/rosegoldequipment/trim_material/rose_gold.json and #minecraft:trim_materials.
-    public static final Item ROSE_GOLD_INGOT = registerItem("rose_gold_ingot",
-            Item::new);
+    public static final Item ROSE_GOLD_INGOT = registerItem("rose_gold_ingot", Item::new);
     public static final Item ROSE_GOLD_NUGGET = registerItem("rose_gold_nugget", Item::new);
     public static final Item RAW_ROSE_GOLD = registerItem("raw_rose_gold", Item::new);
 
-    // ---- Food ----
+    // ---- Food ---- (null when the not_hungry setting is on: the foods aren't added at all)
     public static final Item ROSE_GILDED_BEETROOT = registerFood("rose_gilded_beetroot",
-            properties -> new Item(properties.food(ModFoodProperties.ROSE_GILDED_BEETROOT, ModFoodProperties.ROSE_GILDED_BEETROOT_EFFECT)));
+            properties -> new Item(properties.food(ModFoodProperties.ROSE_GILDED_BEETROOT)));
     public static final Item ROSEY_BEETROOT_STEW = registerFood("rosey_beetroot_stew",
-            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.ROSEY_BEETROOT_STEW, ModFoodProperties.ROSEY_BEETROOT_STEW_EFFECT)
-                    .usingConvertsTo(Items.BOWL)));
+            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.roseyBeetrootStew(Items.BOWL))));
     public static final Item ROSE_GILDED_COOKIE = registerFood("rose_gilded_cookie",
-            properties -> new Item(properties.food(ModFoodProperties.ROSE_GILDED_COOKIE, ModFoodProperties.ROSE_GILDED_COOKIE_EFFECT)));
+            properties -> new Item(properties.food(ModFoodProperties.ROSE_GILDED_COOKIE)));
     public static final Item ROSE_GILDED_MUSHROOM = registerFood("rose_gilded_mushroom",
-            properties -> new Item(properties.food(ModFoodProperties.ROSE_GILDED_MUSHROOM, ModFoodProperties.ROSE_GILDED_MUSHROOM_EFFECT)));
-
+            properties -> new Item(properties.food(ModFoodProperties.ROSE_GILDED_MUSHROOM)));
     // Omelette -> partial -> crumbs -> bowl (each bite leaves the next stage behind)
     public static final Item ROSE_MUSHROOM_CRUMBS = registerFood("rose_mushroom_crumbs",
-            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.ROSE_MUSHROOM_CRUMBS, ModFoodProperties.ROSE_MUSHROOM_OMELETTE_EFFECT)
-                    .usingConvertsTo(Items.BOWL)));
+            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.omelette(Items.BOWL))));
     public static final Item ROSE_MUSHROOM_PARTIAL = registerFood("rose_mushroom_partial",
-            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.ROSE_MUSHROOM_PARTIAL, ModFoodProperties.ROSE_MUSHROOM_OMELETTE_EFFECT)
-                    .usingConvertsTo(ROSE_MUSHROOM_CRUMBS)));
+            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.omelette(ROSE_MUSHROOM_CRUMBS))));
     public static final Item ROSE_MUSHROOM_OMELETTE = registerFood("rose_mushroom_omelette",
-            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.ROSE_MUSHROOM_OMELETTE, ModFoodProperties.ROSE_MUSHROOM_OMELETTE_EFFECT)
-                    .usingConvertsTo(ROSE_MUSHROOM_PARTIAL)));
-
+            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.omelette(ROSE_MUSHROOM_PARTIAL))));
     // Full jelly -> half jelly
     public static final Item ROSE_HALF_JELLY = registerFood("rose_half_jelly",
-            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.ROSE_HALF_JELLY, ModFoodProperties.ROSE_FULL_JELLY_EFFECT)));
+            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.ROSE_HALF_JELLY)));
     public static final Item ROSE_FULL_JELLY = registerFood("rose_full_jelly",
-            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.ROSE_FULL_JELLY, ModFoodProperties.ROSE_FULL_JELLY_EFFECT)
-                    .usingConvertsTo(ROSE_HALF_JELLY)));
+            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.fullJelly(ROSE_HALF_JELLY))));
 
     // ---- Tools ----
     public static final Item ROSE_GOLDEN_SWORD = registerItem("rose_golden_sword",
-            properties -> new SwordItem(ModToolTiers.ROSE_GOLD, 4.0F, -2.4F, properties));
+            properties -> new SwordItem(ModToolTiers.ROSE_GOLD, properties.attributes(SwordItem.createAttributes(ModToolTiers.ROSE_GOLD, 4, -2.4F))));
     public static final Item ROSE_GOLDEN_PICKAXE = registerItem("rose_golden_pickaxe",
-            properties -> new PickaxeItem(ModToolTiers.ROSE_GOLD, 2.0F, -2.8F, properties));
+            properties -> new PickaxeItem(ModToolTiers.ROSE_GOLD, properties.attributes(DiggerItem.createAttributes(ModToolTiers.ROSE_GOLD, 2.0F, -2.8F))));
     public static final Item ROSE_GOLDEN_SHOVEL = registerItem("rose_golden_shovel",
-            properties -> new ShovelItem(ModToolTiers.ROSE_GOLD, 2.5F, -3.0F, properties));
+            properties -> new ShovelItem(ModToolTiers.ROSE_GOLD, properties.attributes(DiggerItem.createAttributes(ModToolTiers.ROSE_GOLD, 2.5F, -3.0F))));
     public static final Item ROSE_GOLDEN_AXE = registerItem("rose_golden_axe",
-            properties -> new AxeItem(ModToolTiers.ROSE_GOLD, 7.0F, -3.1F, properties));
+            properties -> new AxeItem(ModToolTiers.ROSE_GOLD, properties.attributes(DiggerItem.createAttributes(ModToolTiers.ROSE_GOLD, 7.0F, -3.1F))));
     public static final Item ROSE_GOLDEN_HOE = registerItem("rose_golden_hoe",
-            properties -> new HoeItem(ModToolTiers.ROSE_GOLD, -1.0F, -1.0F, properties));
+            properties -> new HoeItem(ModToolTiers.ROSE_GOLD, properties.attributes(DiggerItem.createAttributes(ModToolTiers.ROSE_GOLD, -1.0F, -1.0F))));
 
     // ---- Armor ----
-    public static final Item ROSE_GOLDEN_HELMET = registerItem("rose_golden_helmet",
-            properties -> new ArmorItem(ModArmorMaterials.ROSE_GOLD_ARMOR_MATERIAL, ArmorType.HELMET, properties));
-    public static final Item ROSE_GOLDEN_CHESTPLATE = registerItem("rose_golden_chestplate",
-            properties -> new ArmorItem(ModArmorMaterials.ROSE_GOLD_ARMOR_MATERIAL, ArmorType.CHESTPLATE, properties));
-    public static final Item ROSE_GOLDEN_LEGGINGS = registerItem("rose_golden_leggings",
-            properties -> new ArmorItem(ModArmorMaterials.ROSE_GOLD_ARMOR_MATERIAL, ArmorType.LEGGINGS, properties));
-    public static final Item ROSE_GOLDEN_BOOTS = registerItem("rose_golden_boots",
-            properties -> new ArmorItem(ModArmorMaterials.ROSE_GOLD_ARMOR_MATERIAL, ArmorType.BOOTS, properties));
+    public static final Item ROSE_GOLDEN_HELMET = armor("rose_golden_helmet", ArmorItem.Type.HELMET);
+    public static final Item ROSE_GOLDEN_CHESTPLATE = armor("rose_golden_chestplate", ArmorItem.Type.CHESTPLATE);
+    public static final Item ROSE_GOLDEN_LEGGINGS = armor("rose_golden_leggings", ArmorItem.Type.LEGGINGS);
+    public static final Item ROSE_GOLDEN_BOOTS = armor("rose_golden_boots", ArmorItem.Type.BOOTS);
 
-    /** Foods are only added when the not_hungry setting is off; otherwise the field stays null. */
+    private static Item armor(String name, ArmorItem.Type type) {
+        return registerItem(name, properties -> new ArmorItem(ModArmorMaterials.ROSE_GOLD, type,
+                properties.durability(ArmorStats.durability(type))));
+    }
+
     private static Item registerFood(String name, Function<Item.Properties, Item> function) {
         return RgeConfig.notHungry ? null : registerItem(name, function);
     }
 
     private static Item registerItem(String name, Function<Item.Properties, Item> function) {
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(rosegoldequipment.MOD_ID, name);
-        return Registry.register(BuiltInRegistries.ITEM, id,
-                function.apply(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))));
+        return Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(rosegoldequipment.MOD_ID, name),
+                function.apply(new Item.Properties()));
     }
 
     public static void registerModItems() {
         rosegoldequipment.LOGGER.info("Registering items for " + rosegoldequipment.MOD_ID);
-
-        // Also list the basics in the vanilla Ingredients tab.
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
             entries.accept(ROSE_GOLD_INGOT);
             entries.accept(ROSE_GOLD_NUGGET);

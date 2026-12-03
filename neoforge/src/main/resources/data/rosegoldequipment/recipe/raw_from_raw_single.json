@@ -3,10 +3,12 @@
   "category": "misc",
   "group": "rosegoldequipment:rose_gold_ingot",
   "ingredients": [
-"minecraft:raw_copper",
-
-"minecraft:raw_gold"
-
+    {
+      "item": "minecraft:raw_copper"
+    },
+    {
+      "item": "minecraft:raw_gold"
+    }
   ],
   "result": {
     "count": 1,

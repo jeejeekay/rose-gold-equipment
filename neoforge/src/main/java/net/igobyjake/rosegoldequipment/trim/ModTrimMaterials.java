@@ -4,7 +4,7 @@ import net.igobyjake.rosegoldequipment.rosegoldequipment;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.equipment.trim.TrimMaterial;
+import net.minecraft.world.item.armortrim.TrimMaterial;
 
 // The rose gold trim material: data/rosegoldequipment/trim_material/rose_gold.json (text colour #FFBBB6).
 public class ModTrimMaterials {

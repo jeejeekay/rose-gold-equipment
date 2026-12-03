@@ -1,9 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "#": "minecraft:stick",
-    "X": "rosegoldequipment:rose_gold_ingot"
-
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "X": {
+      "item": "rosegoldequipment:rose_gold_ingot"
+    }
   },
   "pattern": [
     "X",

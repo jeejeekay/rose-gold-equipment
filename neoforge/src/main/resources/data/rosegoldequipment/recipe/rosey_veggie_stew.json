@@ -9,13 +9,27 @@
   "category": "misc",
   "group": "rosegoldequipment:rose_gold_ingot",
   "ingredients": [
-    "rosegoldequipment:rose_gilded_beetroot",
-    "rosegoldequipment:rose_gilded_beetroot",
-    "rosegoldequipment:rose_gilded_beetroot",
-    "rosegoldequipment:rose_gilded_mushroom",
-    "rosegoldequipment:rose_gilded_mushroom",
-    "rosegoldequipment:rose_gilded_mushroom",
-    "minecraft:bowl"
+    {
+      "item": "rosegoldequipment:rose_gilded_beetroot"
+    },
+    {
+      "item": "rosegoldequipment:rose_gilded_beetroot"
+    },
+    {
+      "item": "rosegoldequipment:rose_gilded_beetroot"
+    },
+    {
+      "item": "rosegoldequipment:rose_gilded_mushroom"
+    },
+    {
+      "item": "rosegoldequipment:rose_gilded_mushroom"
+    },
+    {
+      "item": "rosegoldequipment:rose_gilded_mushroom"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
   ],
   "result": {
     "id": "rosegoldequipment:rosey_beetroot_stew"

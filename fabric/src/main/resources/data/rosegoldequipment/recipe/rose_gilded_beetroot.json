@@ -11,8 +11,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": "rosegoldequipment:rose_gold_nugget",
-    "X": "minecraft:beetroot"
+    "#": {
+      "item": "rosegoldequipment:rose_gold_nugget"
+    },
+    "X": {
+      "item": "minecraft:beetroot"
+    }
   },
   "pattern": [
     "###",

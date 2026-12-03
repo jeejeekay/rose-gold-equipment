@@ -11,8 +11,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "X": "rosegoldequipment:rose_gold_ingot",
-    "#": "minecraft:cookie"
+    "X": {
+      "item": "rosegoldequipment:rose_gold_ingot"
+    },
+    "#": {
+      "item": "minecraft:cookie"
+    }
   },
   "pattern": [
     "###",

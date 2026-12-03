@@ -3,6 +3,7 @@ package net.igobyjake.rosegoldequipment.block;
 import net.igobyjake.rosegoldequipment.rosegoldequipment;
 import net.igobyjake.rosegoldequipment.item.ModItems;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -22,15 +23,14 @@ public class ModBlocks {
             properties -> new Block(properties.strength(2f).requiresCorrectToolForDrops().sound(SoundType.COPPER)));
     public static final DeferredBlock<Block> RAW_ROSE_GOLD_BLOCK = registerBlock("raw_rose_gold_block",
             properties -> new Block(properties.strength(2f).requiresCorrectToolForDrops().sound(SoundType.COPPER)));
-
     public static final DeferredBlock<DoorBlock> ROSE_GOLD_DOOR = registerBlock("rose_gold_door",
             properties -> new DoorBlock(BlockSetType.COPPER, properties.strength(2f).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredBlock<TrapDoorBlock> ROSE_GOLD_TRAPDOOR = registerBlock("rose_gold_trapdoor",
             properties -> new TrapDoorBlock(BlockSetType.COPPER, properties.strength(2f).requiresCorrectToolForDrops().noOcclusion()));
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Function<BlockBehaviour.Properties, T> function) {
-        DeferredBlock<T> toReturn = BLOCKS.registerBlock(name, function);
-        ModItems.ITEMS.registerItem(name, properties -> new BlockItem(toReturn.get(), properties.useBlockDescriptionPrefix()));
+        DeferredBlock<T> toReturn = BLOCKS.register(name, () -> function.apply(BlockBehaviour.Properties.of()));
+        ModItems.ITEMS.register(name, () -> new BlockItem(toReturn.get(), new Item.Properties()));
         return toReturn;
     }
 

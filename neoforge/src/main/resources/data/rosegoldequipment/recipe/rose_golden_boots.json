@@ -1,7 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "X": "rosegoldequipment:rose_gold_ingot"
+    "X": {
+      "item": "rosegoldequipment:rose_gold_ingot"
+    }
   },
   "pattern": [
     "X X",

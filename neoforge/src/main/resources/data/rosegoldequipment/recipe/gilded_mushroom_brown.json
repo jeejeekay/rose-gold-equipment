@@ -9,8 +9,12 @@
   "category": "misc",
   "group": "rosegoldequipment:rose_gold_ingot",
   "ingredients": [
-    "rosegoldequipment:rose_gold_nugget",
-    "minecraft:brown_mushroom"
+    {
+      "item": "rosegoldequipment:rose_gold_nugget"
+    },
+    {
+      "item": "minecraft:brown_mushroom"
+    }
   ],
   "result": {
     "id": "rosegoldequipment:rose_gilded_mushroom"
