@@ -22,10 +22,10 @@ public class ModBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, rosegoldequipment.MOD_ID);
 
     // Copper doors (and their sounds) are 1.20.3+, so the door gets its own set: opens by hand, metal sounds.
-    public static final BlockSetType ROSE_GOLD_SET = BlockSetType.register(new BlockSetType("rosegoldequipment_rose_gold", true, SoundType.COPPER,
+    public static final BlockSetType ROSE_GOLD_SET = new BlockSetType("rosegoldequipment_rose_gold", true, SoundType.COPPER,
             SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN,
             SoundEvents.METAL_PRESSURE_PLATE_CLICK_OFF, SoundEvents.METAL_PRESSURE_PLATE_CLICK_ON,
-            SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON));
+            SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
 
     public static final RegistryObject<Block> ROSE_GOLD_BLOCK = registerBlock("rose_gold_block",
             () -> new Block(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops().sound(SoundType.COPPER)));
