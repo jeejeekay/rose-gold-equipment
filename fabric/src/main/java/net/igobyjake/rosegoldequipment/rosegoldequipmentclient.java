@@ -1,7 +1,7 @@
 package net.igobyjake.rosegoldequipment;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.igobyjake.rosegoldequipment.block.ModBlocks;
 import net.minecraft.client.renderer.RenderType;
 
