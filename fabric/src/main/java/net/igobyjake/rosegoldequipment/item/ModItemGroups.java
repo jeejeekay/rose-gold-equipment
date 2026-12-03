@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class ModItemGroups {
     public static final CreativeModeTab ROSE_GOLD_ITEMS_GROUP = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
-            ResourceLocation.fromNamespaceAndPath(rosegoldequipment.MOD_ID, "rose_gold_group"),
+            new ResourceLocation(rosegoldequipment.MOD_ID, "rose_gold_group"),
             FabricItemGroup.builder().icon(() -> new ItemStack(ModItems.ROSE_GOLD_INGOT))
                     .title(Component.translatable("itemgroup.rosegoldequipment.rose_gold_group"))
                     .displayItems((parameters, output) -> {

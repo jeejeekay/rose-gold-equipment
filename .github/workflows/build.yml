@@ -48,7 +48,7 @@ jobs:
       - name: GameTests with not_hungry on (foods left out)
         run: |
           # The first GameTest run wrote the config file; switch not_hungry on and run again.
-          f=$(find . \( -name 'rosegoldequipment-startup.toml' -o -name 'rosegoldequipment.json' \) -path '*config*' -not -path './build/tmp/*' -not -path './src/*' | head -1)
+          f=$(find . \( -name 'rosegoldequipment-startup.toml' -o -name 'rosegoldequipment-common.toml' -o -name 'rosegoldequipment.json' \) -path '*config*' -not -path './build/tmp/*' -not -path './src/*' | head -1)
           if [ -z "$f" ]; then echo "::error::config file not found after the first GameTest run"; exit 1; fi
           echo "config: $f"
           sed -i -E 's/(not_hungry"?[[:space:]]*[=:][[:space:]]*)false/\1true/' "$f"

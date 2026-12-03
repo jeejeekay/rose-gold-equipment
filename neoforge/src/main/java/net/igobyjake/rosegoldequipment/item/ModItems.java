@@ -30,23 +30,23 @@ public class ModItems {
     public static final DeferredItem<Item> ROSE_GILDED_BEETROOT = FOODS.registerItem("rose_gilded_beetroot",
             properties -> new Item(properties.food(ModFoodProperties.ROSE_GILDED_BEETROOT)));
     public static final DeferredItem<Item> ROSEY_BEETROOT_STEW = FOODS.registerItem("rosey_beetroot_stew",
-            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.roseyBeetrootStew(Items.BOWL))));
+            properties -> new LeftoverFoodItem(properties.stacksTo(1).food(ModFoodProperties.ROSEY_BEETROOT_STEW), () -> Items.BOWL));
     public static final DeferredItem<Item> ROSE_GILDED_COOKIE = FOODS.registerItem("rose_gilded_cookie",
             properties -> new Item(properties.food(ModFoodProperties.ROSE_GILDED_COOKIE)));
     public static final DeferredItem<Item> ROSE_GILDED_MUSHROOM = FOODS.registerItem("rose_gilded_mushroom",
             properties -> new Item(properties.food(ModFoodProperties.ROSE_GILDED_MUSHROOM)));
     // Omelette -> partial -> crumbs -> bowl (each bite leaves the next stage behind)
     public static final DeferredItem<Item> ROSE_MUSHROOM_CRUMBS = FOODS.registerItem("rose_mushroom_crumbs",
-            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.omelette(Items.BOWL))));
+            properties -> new LeftoverFoodItem(properties.stacksTo(1).food(ModFoodProperties.OMELETTE), () -> Items.BOWL));
     public static final DeferredItem<Item> ROSE_MUSHROOM_PARTIAL = FOODS.registerItem("rose_mushroom_partial",
-            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.omelette(ROSE_MUSHROOM_CRUMBS.get()))));
+            properties -> new LeftoverFoodItem(properties.stacksTo(1).food(ModFoodProperties.OMELETTE), ROSE_MUSHROOM_CRUMBS));
     public static final DeferredItem<Item> ROSE_MUSHROOM_OMELETTE = FOODS.registerItem("rose_mushroom_omelette",
-            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.omelette(ROSE_MUSHROOM_PARTIAL.get()))));
+            properties -> new LeftoverFoodItem(properties.stacksTo(1).food(ModFoodProperties.OMELETTE), ROSE_MUSHROOM_PARTIAL));
     // Full jelly -> half jelly
     public static final DeferredItem<Item> ROSE_HALF_JELLY = FOODS.registerItem("rose_half_jelly",
-            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.ROSE_HALF_JELLY)));
+            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.JELLY)));
     public static final DeferredItem<Item> ROSE_FULL_JELLY = FOODS.registerItem("rose_full_jelly",
-            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.fullJelly(ROSE_HALF_JELLY.get()))));
+            properties -> new LeftoverFoodItem(properties.stacksTo(1).food(ModFoodProperties.JELLY), ROSE_HALF_JELLY));
 
     // ---- Tools ----
     public static final DeferredItem<SwordItem> ROSE_GOLDEN_SWORD = ITEMS.registerItem("rose_golden_sword",

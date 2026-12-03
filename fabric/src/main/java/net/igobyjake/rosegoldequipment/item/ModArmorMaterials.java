@@ -10,5 +10,5 @@ import net.minecraft.world.item.ArmorMaterial;
 public class ModArmorMaterials {
     // Stats are in ArmorStats (same on NeoForge).
     public static final Holder<ArmorMaterial> ROSE_GOLD = Registry.registerForHolder(BuiltInRegistries.ARMOR_MATERIAL,
-            ResourceLocation.fromNamespaceAndPath(rosegoldequipment.MOD_ID, "rose_gold"), ArmorStats.roseGold());
+            new ResourceLocation(rosegoldequipment.MOD_ID, "rose_gold"), ArmorStats.roseGold());
 }

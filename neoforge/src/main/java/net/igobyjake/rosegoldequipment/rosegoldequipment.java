@@ -16,7 +16,13 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import org.slf4j.Logger;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
@@ -34,6 +40,15 @@ public class rosegoldequipment {
         ModBlocks.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
+
+        // Optional resource pack shipped inside the jar (src/main/resources/resourcepacks/wooden_handles):
+        // rose gold tools with normal brown wooden handles. Off by default; players turn it on in
+        // Options -> Resource Packs.
+        modEventBus.addListener(AddPackFindersEvent.class, event -> event.addPackFinders(
+                new ResourceLocation(MOD_ID, "resourcepacks/wooden_handles"),
+                PackType.CLIENT_RESOURCES,
+                Component.translatable("resourcepack.rosegoldequipment.wooden_handles"),
+                PackSource.BUILT_IN, false, Pack.Position.TOP));
     }
 
     // Also list the basics in the vanilla tabs (same as the Fabric version).

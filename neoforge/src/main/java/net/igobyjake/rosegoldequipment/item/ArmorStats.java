@@ -25,7 +25,7 @@ public class ArmorStats {
                     attribute.put(ArmorItem.Type.BOOTS, points[3]);
                     attribute.put(ArmorItem.Type.BODY, points[4]);
                 }), 45, SoundEvents.ARMOR_EQUIP_GOLD, () -> Ingredient.of(ModTags.Items.ROSE_GOLD_REPAIRABLE),
-                List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(rosegoldequipment.MOD_ID, "rose_gold"))),
+                List.of(new ArmorMaterial.Layer(new ResourceLocation(rosegoldequipment.MOD_ID, "rose_gold"))),
                 RgeConfig.armorToughness(), 0);   // toughness 0 (2 with rose_diamonds)
     }
 

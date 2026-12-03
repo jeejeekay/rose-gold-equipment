@@ -21,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.SmithingRecipeInput;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.armortrim.TrimMaterial;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
@@ -50,13 +50,13 @@ public final class RoseGoldChecks {
     }
 
     static Item item(String name) {
-        Item item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(MOD, name));
+        Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(MOD, name));
         if (item == null || item == Items.AIR) throw new IllegalStateException("missing item " + MOD + ":" + name);
         return item;
     }
 
     static Block block(String name) {
-        Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(MOD, name));
+        Block block = BuiltInRegistries.BLOCK.get(new ResourceLocation(MOD, name));
         if (block == null || block == Blocks.AIR) throw new IllegalStateException("missing block " + MOD + ":" + name);
         return block;
     }
@@ -65,7 +65,7 @@ public final class RoseGoldChecks {
 
     /** The trim material is registered and its tooltip text is light rose gold. */
     public static void trimMaterial(GameTestHelper h) {
-        ResourceKey<TrimMaterial> key = ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(MOD, "rose_gold"));
+        ResourceKey<TrimMaterial> key = ResourceKey.create(Registries.TRIM_MATERIAL, new ResourceLocation(MOD, "rose_gold"));
         var material = h.getLevel().registryAccess().lookupOrThrow(Registries.TRIM_MATERIAL).get(key);
         check(h, material.isPresent(), "trim material rosegoldequipment:rose_gold is not registered");
         TextColor color = material.get().value().description().getStyle().getColor();
@@ -84,12 +84,12 @@ public final class RoseGoldChecks {
                 Items.NETHERITE_BOOTS, Items.CHAINMAIL_HELMET, Items.LEATHER_CHESTPLATE, Items.TURTLE_HELMET);
         for (Item armor : armors) {
             boolean matches = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.SMITHING,
-                    new SmithingRecipeInput(template, new ItemStack(armor), ingot), h.getLevel()).isPresent();
+                    new SimpleContainer(template, new ItemStack(armor), ingot), h.getLevel()).isPresent();
             check(h, matches, "no smithing trim recipe for " + armor + " + rose gold ingot");
         }
         // Vanilla materials still trim rose gold armor.
         boolean diamondOnRoseGold = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.SMITHING,
-                new SmithingRecipeInput(template, new ItemStack(item("rose_golden_chestplate")), new ItemStack(Items.DIAMOND)),
+                new SimpleContainer(template, new ItemStack(item("rose_golden_chestplate")), new ItemStack(Items.DIAMOND)),
                 h.getLevel()).isPresent();
         check(h, diamondOnRoseGold, "rose gold chestplate can't be trimmed with diamond");
         h.succeed();
@@ -148,7 +148,7 @@ public final class RoseGoldChecks {
             // not_hungry on: the food items don't exist.
             for (String food : new String[]{"rose_gilded_beetroot", "rosey_beetroot_stew", "rose_gilded_cookie", "rose_gilded_mushroom",
                     "rose_mushroom_omelette", "rose_mushroom_partial", "rose_mushroom_crumbs", "rose_full_jelly", "rose_half_jelly"}) {
-                check(h, !BuiltInRegistries.ITEM.containsKey(ResourceLocation.fromNamespaceAndPath(MOD, food)), "not_hungry is on but " + food + " exists");
+                check(h, !BuiltInRegistries.ITEM.containsKey(new ResourceLocation(MOD, food)), "not_hungry is on but " + food + " exists");
             }
             h.succeed();
             return;

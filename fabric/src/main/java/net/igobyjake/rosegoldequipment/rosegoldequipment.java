@@ -29,7 +29,7 @@ public class rosegoldequipment implements ModInitializer {
 		// rose gold tools with normal brown wooden handles. Off by default; players turn it on in
 		// Options -> Resource Packs. Change NORMAL to DEFAULT_ENABLED to have it on by default.
 		FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(mod -> ResourceManagerHelper.registerBuiltinResourcePack(
-				ResourceLocation.fromNamespaceAndPath(MOD_ID, "wooden_handles"), mod,
+				new ResourceLocation(MOD_ID, "wooden_handles"), mod,
 				Component.translatable("resourcepack.rosegoldequipment.wooden_handles"), ResourcePackActivationType.NORMAL));
 	}
 }

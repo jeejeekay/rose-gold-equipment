@@ -28,7 +28,7 @@ public class ModBlocks {
             properties -> new TrapDoorBlock(BlockSetType.COPPER, properties.strength(2f).requiresCorrectToolForDrops().noOcclusion()));
 
     private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function) {
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(rosegoldequipment.MOD_ID, name);
+        ResourceLocation id = new ResourceLocation(rosegoldequipment.MOD_ID, name);
         Block block = function.apply(BlockBehaviour.Properties.of());
         Registry.register(BuiltInRegistries.ITEM, id, new BlockItem(block, new Item.Properties()));
         return Registry.register(BuiltInRegistries.BLOCK, id, block);

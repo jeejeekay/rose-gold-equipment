@@ -29,23 +29,23 @@ public class ModItems {
     public static final Item ROSE_GILDED_BEETROOT = registerFood("rose_gilded_beetroot",
             properties -> new Item(properties.food(ModFoodProperties.ROSE_GILDED_BEETROOT)));
     public static final Item ROSEY_BEETROOT_STEW = registerFood("rosey_beetroot_stew",
-            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.roseyBeetrootStew(Items.BOWL))));
+            properties -> new LeftoverFoodItem(properties.stacksTo(1).food(ModFoodProperties.ROSEY_BEETROOT_STEW), () -> Items.BOWL));
     public static final Item ROSE_GILDED_COOKIE = registerFood("rose_gilded_cookie",
             properties -> new Item(properties.food(ModFoodProperties.ROSE_GILDED_COOKIE)));
     public static final Item ROSE_GILDED_MUSHROOM = registerFood("rose_gilded_mushroom",
             properties -> new Item(properties.food(ModFoodProperties.ROSE_GILDED_MUSHROOM)));
     // Omelette -> partial -> crumbs -> bowl (each bite leaves the next stage behind)
     public static final Item ROSE_MUSHROOM_CRUMBS = registerFood("rose_mushroom_crumbs",
-            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.omelette(Items.BOWL))));
+            properties -> new LeftoverFoodItem(properties.stacksTo(1).food(ModFoodProperties.OMELETTE), () -> Items.BOWL));
     public static final Item ROSE_MUSHROOM_PARTIAL = registerFood("rose_mushroom_partial",
-            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.omelette(ROSE_MUSHROOM_CRUMBS))));
+            properties -> new LeftoverFoodItem(properties.stacksTo(1).food(ModFoodProperties.OMELETTE), () -> ROSE_MUSHROOM_CRUMBS));
     public static final Item ROSE_MUSHROOM_OMELETTE = registerFood("rose_mushroom_omelette",
-            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.omelette(ROSE_MUSHROOM_PARTIAL))));
+            properties -> new LeftoverFoodItem(properties.stacksTo(1).food(ModFoodProperties.OMELETTE), () -> ROSE_MUSHROOM_PARTIAL));
     // Full jelly -> half jelly
     public static final Item ROSE_HALF_JELLY = registerFood("rose_half_jelly",
-            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.ROSE_HALF_JELLY)));
+            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.JELLY)));
     public static final Item ROSE_FULL_JELLY = registerFood("rose_full_jelly",
-            properties -> new Item(properties.stacksTo(1).food(ModFoodProperties.fullJelly(ROSE_HALF_JELLY))));
+            properties -> new LeftoverFoodItem(properties.stacksTo(1).food(ModFoodProperties.JELLY), () -> ROSE_HALF_JELLY));
 
     // ---- Tools ----
     public static final Item ROSE_GOLDEN_SWORD = registerItem("rose_golden_sword",
@@ -75,7 +75,7 @@ public class ModItems {
     }
 
     private static Item registerItem(String name, Function<Item.Properties, Item> function) {
-        return Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(rosegoldequipment.MOD_ID, name),
+        return Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(rosegoldequipment.MOD_ID, name),
                 function.apply(new Item.Properties()));
     }
 
