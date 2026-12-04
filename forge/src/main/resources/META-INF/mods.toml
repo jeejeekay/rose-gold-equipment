@@ -23,3 +23,11 @@ logoFile="assets/rosegoldequipment/icon.png"
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+
+# Optional: draws the in-game settings screen
+[[dependencies.${mod_id}]]
+    modId="cloth_config"
+    mandatory=false
+    versionRange="[8,)"
+    ordering="NONE"
+    side="CLIENT"
