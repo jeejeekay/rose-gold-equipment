@@ -33,7 +33,7 @@ public class rosegoldequipment {
 
     public rosegoldequipment(IEventBus modEventBus, ModContainer modContainer) {
         // Settings first: items read them when they are created.
-        ModConfigs.register(modContainer);
+        ModConfigs.register();
         ModCreativeModeTabs.register(modEventBus);
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);

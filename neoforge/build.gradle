@@ -117,7 +117,16 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
+// Cloth Config draws the optional in-game settings screen; players only need it if they want that screen.
+repositories {
+    exclusiveContent {
+        forRepository { maven { name = "Modrinth"; url = "https://api.modrinth.com/maven" } }
+        filter { includeGroup "maven.modrinth" }
+    }
+}
+
 dependencies {
+    compileOnly("maven.modrinth:cloth-config:${cloth_config_version}") { transitive = false }
     gametestImplementation sourceSets.main.output
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
