@@ -15,7 +15,7 @@ Each loader is its own separate Gradle project — open each folder on its own i
 
 In game: **Mods -> Rose Gold Equipment -> Config**. On Fabric this needs
 [Mod Menu](https://modrinth.com/mod/modmenu) + [Cloth Config](https://modrinth.com/mod/cloth-config)
-(optional - without them, edit the file). Forge has no settings screen here: edit the file. Files: Forge `config/rosegoldequipment-common.toml`,
+(optional - without them, edit the file). Forge needs Cloth Config too. Files: Forge `config/rosegoldequipment-startup.toml`,
 Fabric `config/rosegoldequipment.json`.
 
 These are read when the game starts, before the items exist, so **restart Minecraft after changing them**,
@@ -59,7 +59,7 @@ One jar per loader per branch. The jar name says the loader and the Minecraft ve
 
 All branches have the same items, blocks, foods and settings. Only some versions have:
 the spear (1.21.11+, it's new in that Minecraft version), armor trims (1.20+), and the in-game
-settings screen on NeoForge (21.0+; Fabric has it everywhere with Mod Menu + Cloth Config).
+settings screen: built into NeoForge 21.0+; everywhere else it needs Cloth Config (and Mod Menu on Fabric).
 Before 1.19.3 every rose gold item is in the mod's own creative tab only.
 Every branch builds and passes its automated in-game tests on GitHub; the older ones still need a look in game.
 

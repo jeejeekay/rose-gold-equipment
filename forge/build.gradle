@@ -50,7 +50,16 @@ legacyForge {
     }
 }
 
+// Cloth Config draws the optional in-game settings screen; players only need it if they want that screen.
+repositories {
+    exclusiveContent {
+        forRepository { maven { name = "Modrinth"; url = "https://api.modrinth.com/maven" } }
+        filter { includeGroup "maven.modrinth" }
+    }
+}
+
 dependencies {
+    modCompileOnly("maven.modrinth:cloth-config:${cloth_config_version}") { transitive = false }
     gametestImplementation sourceSets.main.output
 }
 
