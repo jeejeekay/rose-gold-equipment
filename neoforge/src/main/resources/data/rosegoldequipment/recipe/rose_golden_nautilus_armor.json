@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": "rosegoldequipment:rose_gold_ingot"
+  },
+  "pattern": [
+    "XX ",
+    "XXX"
+  ],
+  "result": {
+    "id": "rosegoldequipment:rose_golden_nautilus_armor"
+  }
+}
