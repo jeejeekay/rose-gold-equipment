@@ -4,8 +4,15 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v5
       - run: |
-          for v in 1.19.2 1.19.4 1.20.1; do echo "$v forge: $(curl -s "https://api.modrinth.com/v2/project/cloth-config/version?game_versions=%5B%22$v%22%5D&loaders=%5B%22forge%22%5D" | grep -oE '"version_number":"[^"]+"' | head -2 | tr '\n' ' ')"; done
-          for v in 1.20.4 1.20.6; do echo "$v neoforge: $(curl -s "https://api.modrinth.com/v2/project/cloth-config/version?game_versions=%5B%22$v%22%5D&loaders=%5B%22neoforge%22%5D" | grep -oE '"version_number":"[^"]+"' | head -2 | tr '\n' ' ')"; done
-          curl -s https://maven.shedaniel.me/me/shedaniel/cloth/cloth-config-forge/maven-metadata.xml | grep -oE '<version>(8|10|11)\.[^<]+' | tail -8
-          curl -s https://maven.shedaniel.me/me/shedaniel/cloth/cloth-config-neoforge/maven-metadata.xml | grep -oE '<version>1[34]\.[^<]+' | tail -6
+          set +e
+          curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json > manifest.json
+          while read -r v; do
+            url=$(python3 -c "import json;m=json.load(open('manifest.json'));print([x['url'] for x in m['versions'] if x['id']=='$v'][0])")
+            curl -s "$url" > ver.json
+            murl=$(python3 -c "import json;print(json.load(open('ver.json'))['downloads']['client_mappings']['url'])")
+            curl -s "$murl" > "map-$v.txt"
+            echo "######## $v"; python3 dump.py "map-$v.txt"
+            grep -n "HORSE_ARMOR\|NAUTILUS_ARMOR\|horseArmor\|nautilusArmor\|wolfArmor" "map-$v.txt" | head -30
+          done < versions.txt
