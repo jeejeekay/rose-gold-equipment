@@ -12,6 +12,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 /** The rose gold armor material (registered by ModArmorMaterials). Textures: textures/models/armor/rose_gold_layer_1/2.png */
 public class ArmorStats {
@@ -32,5 +33,11 @@ public class ArmorStats {
     /** Durability: x20 (x33 with rose_diamonds) times 11/16/15/13 for helmet/chestplate/leggings/boots. */
     public static int durability(ArmorItem.Type type) {
         return type.getDurability(RgeConfig.armorDurabilityMultiplier());
+    }
+
+    /** Horse armor: 10 armor, no toughness (rose_diamonds doesn't change it). Texture: textures/entity/horse/armor/horse_armor_rose_gold_body.png */
+    public static ArmorMaterial roseGoldBody() {
+        return new ArmorMaterial(Map.of(ArmorItem.Type.BODY, 10), 45, SoundEvents.ARMOR_EQUIP_GOLD,
+                () -> Ingredient.of(ModTags.Items.ROSE_GOLD_REPAIRABLE), List.of(), 0, 0);
     }
 }
