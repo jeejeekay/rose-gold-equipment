@@ -16,6 +16,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.AnimalArmorItem;
 
 import java.util.function.Function;
 
@@ -64,6 +65,10 @@ public class ModItems {
     public static final Item ROSE_GOLDEN_CHESTPLATE = armor("rose_golden_chestplate", ArmorItem.Type.CHESTPLATE);
     public static final Item ROSE_GOLDEN_LEGGINGS = armor("rose_golden_leggings", ArmorItem.Type.LEGGINGS);
     public static final Item ROSE_GOLDEN_BOOTS = armor("rose_golden_boots", ArmorItem.Type.BOOTS);
+
+    // ---- Horse armor ----
+    public static final Item ROSE_GOLDEN_HORSE_ARMOR = registerItem("rose_golden_horse_armor",
+            properties -> new AnimalArmorItem(ModArmorMaterials.ROSE_GOLD_BODY, AnimalArmorItem.BodyType.EQUESTRIAN, false, properties.stacksTo(1)));
 
     private static Item armor(String name, ArmorItem.Type type) {
         return registerItem(name, properties -> new ArmorItem(ModArmorMaterials.ROSE_GOLD, type,

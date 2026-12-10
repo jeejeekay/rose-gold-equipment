@@ -12,6 +12,7 @@ public class ModArmorMaterials {
 
     // Stats are in ArmorStats (same on Fabric).
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ROSE_GOLD = ARMOR_MATERIALS.register("rose_gold", ArmorStats::roseGold);
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ROSE_GOLD_BODY = ARMOR_MATERIALS.register("rose_gold_body", ArmorStats::roseGoldBody);
 
     public static void register(IEventBus eventBus) {
         ARMOR_MATERIALS.register(eventBus);

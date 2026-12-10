@@ -43,6 +43,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.ROSE_GOLDEN_CHESTPLATE);
                         output.accept(ModItems.ROSE_GOLDEN_LEGGINGS);
                         output.accept(ModItems.ROSE_GOLDEN_BOOTS);
+                        output.accept(ModItems.ROSE_GOLDEN_HORSE_ARMOR);
 
                         output.accept(ModBlocks.ROSE_GOLD_BLOCK);
                         output.accept(ModBlocks.RAW_ROSE_GOLD_BLOCK);

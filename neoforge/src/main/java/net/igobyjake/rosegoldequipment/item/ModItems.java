@@ -14,6 +14,7 @@ import net.minecraft.world.item.SwordItem;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.world.item.AnimalArmorItem;
 
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(rosegoldequipment.MOD_ID);
@@ -65,6 +66,10 @@ public class ModItems {
     public static final DeferredItem<ArmorItem> ROSE_GOLDEN_CHESTPLATE = armor("rose_golden_chestplate", ArmorItem.Type.CHESTPLATE);
     public static final DeferredItem<ArmorItem> ROSE_GOLDEN_LEGGINGS = armor("rose_golden_leggings", ArmorItem.Type.LEGGINGS);
     public static final DeferredItem<ArmorItem> ROSE_GOLDEN_BOOTS = armor("rose_golden_boots", ArmorItem.Type.BOOTS);
+
+    // ---- Horse armor ----
+    public static final DeferredItem<AnimalArmorItem> ROSE_GOLDEN_HORSE_ARMOR = ITEMS.registerItem("rose_golden_horse_armor",
+            properties -> new AnimalArmorItem(ModArmorMaterials.ROSE_GOLD_BODY, AnimalArmorItem.BodyType.EQUESTRIAN, false, properties.stacksTo(1)));
 
     private static DeferredItem<ArmorItem> armor(String name, ArmorItem.Type type) {
         return ITEMS.registerItem(name, properties -> new ArmorItem(ModArmorMaterials.ROSE_GOLD, type,
