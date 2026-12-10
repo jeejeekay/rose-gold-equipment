@@ -1,5 +1,10 @@
 {
   "layers": {
+    "horse_body": [
+      {
+        "texture": "rosegoldequipment:rose_gold"
+      }
+    ],
     "humanoid": [
       {
         "texture": "rosegoldequipment:rose_gold"
