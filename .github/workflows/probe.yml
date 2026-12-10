@@ -9,10 +9,17 @@ jobs:
       - run: |
           set +e
           curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json > manifest.json
-          url=$(python3 -c "import json;m=json.load(open('manifest.json'));print([x['url'] for x in m['versions'] if x['id']=='26.3'][0])")
-          curl -s "$url" > ver.json
-          curl -s -o client.jar "$(python3 -c "import json;print(json.load(open('ver.json'))['downloads']['client']['url'])")"
-          for c in net.minecraft.world.item.Item\$Properties net.minecraft.world.item.equipment.ArmorMaterial net.minecraft.world.item.equipment.ArmorType net.minecraft.world.item.equipment.ArmorMaterials; do echo "### $c"; javap -cp client.jar -p "$c" | grep -v lambda; done
-          echo "### Items horse/nautilus"; javap -cp client.jar -p -c net.minecraft.world.item.Items | grep -iE "golden_horse_armor|golden_nautilus_armor|horseArmor|nautilusArmor|GOLDEN_HORSE|GOLDEN_NAUTILUS" | head -20
-          javap -cp client.jar -p -c net.minecraft.world.item.Items | grep -B12 "putstatic.*GOLDEN_NAUTILUS_ARMOR" | head -30
-          javap -cp client.jar -p -c net.minecraft.world.item.Items | grep -B12 "putstatic.*GOLDEN_HORSE_ARMOR" | head -30
+          for v in 1.19.2 1.19.4 1.20.1 1.20.4 1.20.6 1.21.1 1.21.3 1.21.4 1.21.5 1.21.8 1.21.10 1.21.11; do
+            url=$(python3 -c "import json;m=json.load(open('manifest.json'));print([x['url'] for x in m['versions'] if x['id']=='$v'][0])")
+            curl -s "$url" > ver.json
+            curl -s -o map.txt "$(python3 -c "import json;print(json.load(open('ver.json'))['downloads']['client_mappings']['url'])")"
+            echo "######## $v"
+            awk '/^net.minecraft.world.item.(AnimalArmorItem|HorseArmorItem|AnimalArmorItem\$BodyType) /{p=1;print;next} /^[^ ]/{p=0} p&&/<init>|getTexture|EQUESTRIAN|textureLocation/' map.txt | sed 's/ -> [^ ]*$//'
+            awk '/^net.minecraft.world.item.Item\$Properties /{p=1;next} /^[^ ]/{p=0} p&&/horseArmor|nautilusArmor|humanoidArmor/' map.txt | sed 's/ -> [^ ]*$//'
+          done
+          for v in 26.1 26.2; do
+            url=$(python3 -c "import json;m=json.load(open('manifest.json'));print([x['url'] for x in m['versions'] if x['id']=='$v'][0])")
+            curl -s "$url" > ver.json
+            curl -s -o client.jar "$(python3 -c "import json;print(json.load(open('ver.json'))['downloads']['client']['url'])")"
+            echo "######## $v"; javap -cp client.jar 'net.minecraft.world.item.Item$Properties' | grep -E "horseArmor|nautilusArmor"
+          done
