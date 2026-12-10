@@ -9,13 +9,13 @@ jobs:
       - run: |
           set +e
           curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json > manifest.json
-          for v in 1.19.2 1.19.4 1.20.1 1.20.4 1.20.6 1.21.1 1.21.3 1.21.4 1.21.5 1.21.8 1.21.10 1.21.11; do
+          for v in 1.20.4 1.20.6 1.21.1 1.21.3 1.21.4 1.21.5 1.21.8 1.21.10 1.21.11; do
             url=$(python3 -c "import json;m=json.load(open('manifest.json'));print([x['url'] for x in m['versions'] if x['id']=='$v'][0])")
             curl -s "$url" > ver.json
             curl -s -o map.txt "$(python3 -c "import json;print(json.load(open('ver.json'))['downloads']['client_mappings']['url'])")"
             echo "######## $v"
-            awk '/^net.minecraft.world.item.(AnimalArmorItem|HorseArmorItem|AnimalArmorItem\$BodyType) /{p=1;print;next} /^[^ ]/{p=0} p&&/<init>|getTexture|EQUESTRIAN|textureLocation/' map.txt | sed 's/ -> [^ ]*$//'
-            awk '/^net.minecraft.world.item.Item\$Properties /{p=1;next} /^[^ ]/{p=0} p&&/horseArmor|nautilusArmor|humanoidArmor/' map.txt | sed 's/ -> [^ ]*$//'
+            awk '/^#/{next} /^net.minecraft.world.item.(AnimalArmorItem|HorseArmorItem|AnimalArmorItem\$BodyType) /{p=1;print;next} /^[^ ]/{p=0} p' map.txt | sed 's/ -> [^ ]*$//'
+            awk '/^#/{next} /^net.minecraft.world.item.Item\$Properties /{p=1;next} /^[^ ]/{p=0} p&&/horseArmor|nautilusArmor|humanoidArmor/' map.txt | sed 's/ -> [^ ]*$//'
           done
           for v in 26.1 26.2; do
             url=$(python3 -c "import json;m=json.load(open('manifest.json'));print([x['url'] for x in m['versions'] if x['id']=='$v'][0])")
