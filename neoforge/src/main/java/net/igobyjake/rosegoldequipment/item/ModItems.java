@@ -13,6 +13,8 @@ import net.minecraft.world.item.SwordItem;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.world.item.HorseArmorItem;
+import net.minecraft.resources.ResourceLocation;
 
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(rosegoldequipment.MOD_ID);
@@ -64,6 +66,13 @@ public class ModItems {
     public static final DeferredItem<ArmorItem> ROSE_GOLDEN_CHESTPLATE = armor("rose_golden_chestplate", ArmorItem.Type.CHESTPLATE);
     public static final DeferredItem<ArmorItem> ROSE_GOLDEN_LEGGINGS = armor("rose_golden_leggings", ArmorItem.Type.LEGGINGS);
     public static final DeferredItem<ArmorItem> ROSE_GOLDEN_BOOTS = armor("rose_golden_boots", ArmorItem.Type.BOOTS);
+
+    // ---- Horse armor ----
+    public static final DeferredItem<HorseArmorItem> ROSE_GOLDEN_HORSE_ARMOR = ITEMS.registerItem("rose_golden_horse_armor",
+            properties -> new HorseArmorItem(10, "rose_gold", properties.stacksTo(1)) {
+                // vanilla looks for horse armor textures in the minecraft namespace, so point it at ours
+                @Override public ResourceLocation getTexture() { return new ResourceLocation(rosegoldequipment.MOD_ID, "textures/entity/horse/armor/horse_armor_rose_gold.png"); }
+            });
 
     private static DeferredItem<ArmorItem> armor(String name, ArmorItem.Type type) {
         return ITEMS.registerItem(name, properties -> new ArmorItem(ModArmorMaterials.ROSE_GOLD, type,
