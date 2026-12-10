@@ -37,7 +37,7 @@ normal ones in `textures/item/`); they were made by copying the wood pixels from
 ## Branches = Minecraft versions
 
 One jar per loader per branch. The jar name says the loader and the Minecraft versions it is for, e.g.
-`rosegoldequipment-fabric-mc1.21.9-1.21.10-1.11.0.jar`.
+`rosegoldequipment-fabric-mc1.21.9-1.21.10-1.12.0.jar`.
 
 | Branch | NeoForge / Forge jar | Fabric jar | Loader versions | Java |
 |---|---|---|---|---|
