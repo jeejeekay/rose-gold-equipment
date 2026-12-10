@@ -25,6 +25,8 @@ public class ModModelProvider extends FabricModelProvider {
     public void generateItemModels(ItemModelGenerators itemModels) {
         itemModels.generateFlatItem(ModItems.ROSE_GOLD_INGOT, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ROSE_GOLD_NUGGET, ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.ROSE_GOLDEN_HORSE_ARMOR, ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.ROSE_GOLDEN_NAUTILUS_ARMOR, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.RAW_ROSE_GOLD, ModelTemplates.FLAT_ITEM);
 
         itemModels.generateFlatItem(ModItems.ROSE_GILDED_BEETROOT, ModelTemplates.FLAT_ITEM);

@@ -1,5 +1,10 @@
 {
   "layers": {
+    "horse_body": [
+      {
+        "texture": "rosegoldequipment:rose_gold"
+      }
+    ],
     "humanoid": [
       {
         "texture": "rosegoldequipment:rose_gold"
@@ -11,6 +16,11 @@
       }
     ],
     "humanoid_leggings": [
+      {
+        "texture": "rosegoldequipment:rose_gold"
+      }
+    ],
+    "nautilus_body": [
       {
         "texture": "rosegoldequipment:rose_gold"
       }

@@ -13,6 +13,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 
 import java.util.EnumMap;
+import java.util.Map;
 
 public class ModArmorMaterials {
     public static final ResourceKey<? extends Registry<EquipmentAsset>> ROOT_ID = ResourceKey.createRegistryKey(Identifier.withDefaultNamespace("equipment_asset"));
@@ -30,4 +31,9 @@ public class ModArmorMaterials {
                 attribute.put(ArmorType.BODY, points[4]);
             }), 45, SoundEvents.ARMOR_EQUIP_GOLD,
             RgeConfig.armorToughness(), 0, ModTags.Items.ROSE_GOLD_REPAIRABLE, ROSE_GOLD);   // toughness 0 (2 with rose_diamonds)
+
+    // Horse and nautilus armor: 10 armor, no toughness (rose_diamonds doesn't change these).
+    // Same textures as the rest (equipment/rose_gold.json: horse_body and nautilus_body layers).
+    public static final ArmorMaterial ROSE_GOLD_BODY_ARMOR_MATERIAL = new ArmorMaterial(RgeConfig.armorDurabilityMultiplier(),
+            Map.of(ArmorType.BODY, 10), 45, SoundEvents.ARMOR_EQUIP_GOLD, 0, 0, ModTags.Items.ROSE_GOLD_REPAIRABLE, ROSE_GOLD);
 }
