@@ -82,6 +82,12 @@ public class ModItems {
     public static final Item ROSE_GOLDEN_BOOTS = registerItem("rose_golden_boots",
             properties -> new Item(properties.humanoidArmor(ModArmorMaterials.ROSE_GOLD_ARMOR_MATERIAL, ArmorType.BOOTS)));
 
+    // ---- Horse and nautilus armor ----
+    public static final Item ROSE_GOLDEN_HORSE_ARMOR = registerItem("rose_golden_horse_armor",
+            properties -> new Item(properties.horseArmor(ModArmorMaterials.ROSE_GOLD_BODY_ARMOR_MATERIAL)));
+    public static final Item ROSE_GOLDEN_NAUTILUS_ARMOR = registerItem("rose_golden_nautilus_armor",
+            properties -> new Item(properties.nautilusArmor(ModArmorMaterials.ROSE_GOLD_BODY_ARMOR_MATERIAL)));
+
     /** Foods are only added when the not_hungry setting is off; otherwise the field stays null. */
     private static Item registerFood(String name, Function<Item.Properties, Item> function) {
         return RgeConfig.notHungry ? null : registerItem(name, function);
