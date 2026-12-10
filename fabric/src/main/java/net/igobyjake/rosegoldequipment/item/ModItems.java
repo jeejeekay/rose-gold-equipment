@@ -18,6 +18,7 @@ import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.AnimalArmorItem;
 
 import java.util.function.Function;
 
@@ -78,6 +79,10 @@ public class ModItems {
             properties -> new ArmorItem(ModArmorMaterials.ROSE_GOLD_ARMOR_MATERIAL, ArmorType.LEGGINGS, properties));
     public static final Item ROSE_GOLDEN_BOOTS = registerItem("rose_golden_boots",
             properties -> new ArmorItem(ModArmorMaterials.ROSE_GOLD_ARMOR_MATERIAL, ArmorType.BOOTS, properties));
+
+    // ---- Horse armor ----
+    public static final Item ROSE_GOLDEN_HORSE_ARMOR = registerItem("rose_golden_horse_armor",
+            properties -> new AnimalArmorItem(ModArmorMaterials.ROSE_GOLD_BODY_ARMOR_MATERIAL, AnimalArmorItem.BodyType.EQUESTRIAN, properties.stacksTo(1)));
 
     /** Foods are only added when the not_hungry setting is off; otherwise the field stays null. */
     private static Item registerFood(String name, Function<Item.Properties, Item> function) {
