@@ -76,6 +76,10 @@ public class ModItems {
     public static final DeferredItem<Item> ROSE_GOLDEN_BOOTS = ITEMS.registerItem("rose_golden_boots",
             properties -> new Item(properties.humanoidArmor(ModArmorMaterials.ROSE_GOLD_ARMOR_MATERIAL, ArmorType.BOOTS)));
 
+    // ---- Horse armor ----
+    public static final DeferredItem<Item> ROSE_GOLDEN_HORSE_ARMOR = ITEMS.registerItem("rose_golden_horse_armor",
+            properties -> new Item(properties.horseArmor(ModArmorMaterials.ROSE_GOLD_BODY_ARMOR_MATERIAL)));
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
         if (!RgeConfig.notHungry) {
