@@ -13,6 +13,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.HorseArmorItem;
 
 import java.util.function.Function;
 
@@ -61,6 +62,13 @@ public class ModItems {
     public static final Item ROSE_GOLDEN_CHESTPLATE = armor("rose_golden_chestplate", EquipmentSlot.CHEST);
     public static final Item ROSE_GOLDEN_LEGGINGS = armor("rose_golden_leggings", EquipmentSlot.LEGS);
     public static final Item ROSE_GOLDEN_BOOTS = armor("rose_golden_boots", EquipmentSlot.FEET);
+
+    // ---- Horse armor ----
+    public static final Item ROSE_GOLDEN_HORSE_ARMOR = registerItem("rose_golden_horse_armor",
+            properties -> new HorseArmorItem(10, "rose_gold", properties.stacksTo(1)) {
+                // vanilla looks for horse armor textures in the minecraft namespace, so point it at ours
+                @Override public ResourceLocation getTexture() { return new ResourceLocation(rosegoldequipment.MOD_ID, "textures/entity/horse/armor/horse_armor_rose_gold.png"); }
+            });
 
     private static Item armor(String name, EquipmentSlot type) {
         return registerItem(name, properties -> new ArmorItem(ModArmorMaterials.ROSE_GOLD, type,
