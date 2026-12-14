@@ -72,6 +72,7 @@ One jar per loader per branch. The jar name says the loader and the Minecraft ve
 | `mc/26.1`    | NeoForge 26.1        | 26.1           | NeoForge 26.1.2.125, Fabric API 0.155.3 | 25 |
 | `mc/26.2`    | NeoForge 26.2        | 26.2           | NeoForge 26.2.0.66, Fabric API 0.161.0 | 25 |
 | `mc/26.3`    | NeoForge 26.3        | 26.3           | NeoForge 26.3.0.100, Fabric API 0.165.2 | 25 |
+| `mc/26.4`    | NeoForge 26.4 (beta) | 26.4           | NeoForge 26.4.0.31-beta, Fabric API 0.169.4 | 25 |
 
 All branches have the same items, blocks, foods and settings. Only some versions have:
 the spear (1.21.11+, it's new in that Minecraft version), armor trims (1.20+), and the in-game
