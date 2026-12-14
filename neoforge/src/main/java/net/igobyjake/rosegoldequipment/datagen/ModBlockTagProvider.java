@@ -1,6 +1,5 @@
 package net.igobyjake.rosegoldequipment.datagen;
 
-import net.igobyjake.rosegoldequipment.rosegoldequipment;
 import net.igobyjake.rosegoldequipment.block.ModBlocks;
 import net.igobyjake.rosegoldequipment.util.ModTags;
 import net.minecraft.core.HolderLookup;
@@ -12,7 +11,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModBlockTagProvider extends BlockTagsProvider {
     public ModBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, rosegoldequipment.MOD_ID);
+        super(output, lookupProvider);   // 26.4: the mod id comes with the PackOutput
     }
 
     @Override

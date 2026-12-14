@@ -1,6 +1,5 @@
 package net.igobyjake.rosegoldequipment.datagen;
 
-import net.igobyjake.rosegoldequipment.rosegoldequipment;
 import net.igobyjake.rosegoldequipment.block.ModBlocks;
 import net.igobyjake.rosegoldequipment.item.ModItems;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -11,7 +10,7 @@ import net.minecraft.data.PackOutput;
 
 public class ModModelProvider extends ModelProvider {
     public ModModelProvider(PackOutput output) {
-        super(output, rosegoldequipment.MOD_ID);
+        super(output);   // 26.4: the mod id comes with the PackOutput
     }
 
     @Override
