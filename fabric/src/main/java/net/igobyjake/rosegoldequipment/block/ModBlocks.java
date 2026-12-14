@@ -12,7 +12,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -21,9 +21,9 @@ import java.util.function.Function;
 
 public class ModBlocks {
     public static final Block ROSE_GOLD_BLOCK = registerBlock("rose_gold_block",
-            properties -> new Block(properties.strength(2f).requiresCorrectToolForDrops().sound(SoundType.COPPER)));
+            properties -> new Block(properties.strength(2f).requiresCorrectToolForDrops().sound(BlockSoundSets.COPPER)));
     public static final Block RAW_ROSE_GOLD_BLOCK = registerBlock("raw_rose_gold_block",
-            properties -> new Block(properties.strength(2f).requiresCorrectToolForDrops().sound(SoundType.COPPER)));
+            properties -> new Block(properties.strength(2f).requiresCorrectToolForDrops().sound(BlockSoundSets.COPPER)));
 
     public static final Block ROSE_GOLD_DOOR = registerBlock("rose_gold_door",
             properties -> new DoorBlock(BlockSetType.COPPER, properties.strength(2f).requiresCorrectToolForDrops().noOcclusion()));
