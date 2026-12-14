@@ -5,9 +5,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "## neoforge"; curl -s https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml | grep -o '<version>26\.[34][^<]*' | tail -8
-          echo "## fabric-api"; curl -s https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml | grep -o '<version>[^<]*26\.[34][^<]*' | tail -8
-          echo "## fabric loader / game"; curl -s https://meta.fabricmc.net/v2/versions/game | grep -o '"version": *"26\.4[^"]*"' | head
-          curl -s https://meta.fabricmc.net/v2/versions/loader | grep -o '"version": *"[^"]*"' | head -2
-          echo "## loom"; curl -s https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml | grep -o '<version>1\.1[0-9][^<]*' | tail -4
-          echo "## moddev"; curl -s https://maven.neoforged.net/releases/net/neoforged/moddev-gradle/maven-metadata.xml | grep -o '<version>[^<]*' | tail -4
+          for p in cloth-config modmenu; do echo "## $p"; curl -s "https://api.modrinth.com/v2/project/$p/version?game_versions=%5B%2226.4%22%5D&loaders=%5B%22fabric%22%5D" | python3 -c "import json,sys;[print(v['version_number'],v['game_versions'][-3:]) for v in json.load(sys.stdin)[:3]]"; done
+          echo "## cloth neoforge"; curl -s "https://api.modrinth.com/v2/project/cloth-config/version?game_versions=%5B%2226.4%22%5D&loaders=%5B%22neoforge%22%5D" | python3 -c "import json,sys;[print(v['version_number']) for v in json.load(sys.stdin)[:3]]"
