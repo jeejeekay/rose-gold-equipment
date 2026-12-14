@@ -13,8 +13,10 @@ jobs:
           M=$(find neoforge/build -name nfrt_artifact_manifest.properties | head -1); cat $M | cut -c1-200
           NEO=$(find ~/.gradle -name 'neoforge-26.4*universal*.jar' | head -1)
           for J in $(grep -o '=.*\.jar' $M | tr -d =) $(find neoforge/build -name "*.jar"); do unzip -l $J 2>/dev/null | grep -q "net/minecraft/server/MinecraftServer.class" && MC=$J; done
-          echo "MC $MC"
-          unzip -l $MC | awk '{print $4}' | grep -E "/SoundType|TagsProvider|/ModelProvider|/DataGenerator|/PackOutput|ItemModelGenerators|BlockModelGenerators|TagAppender" | grep -v '\$[0-9]' > /tmp/cls.txt; cat /tmp/cls.txt
-          for c in $(grep -E "/(ItemTagsProvider|BlockTagsProvider|IntrinsicHolderTagsProvider|TagsProvider|ModelProvider|DataGenerator|PackOutput|SoundType)\.class" /tmp/cls.txt | sed 's/.class$//; s#/#.#g'); do echo "#### $c"; javap -cp "$MC:$NEO" "$c" 2>&1 | grep -E "public|protected" | grep -v "static final net.minecraft.world.level.block.SoundType [A-Z_]*;" | head -25; done
-          javap -cp "$MC" $(grep "/SoundType.class" /tmp/cls.txt | sed 's/.class$//; s#/#.#g') | grep -c COPPER
-          echo "#### PackGatherer"; javap -cp "$MC:$NEO" 'net.neoforged.neoforge.data.event.PackGatherer' 'net.neoforged.neoforge.data.event.PackGatherer$WithRegistries' 'net.neoforged.neoforge.data.event.PackGatherer$FactoryWithRegistries' 'net.minecraft.data.DataProvider$Factory' 2>&1
+          echo "MC $MC"; set +e
+          unzip -l $MC | awk '{print $4}' | grep -iE "SoundSet|BlockSetType" | grep -v '\$[0-9]'
+          for c in $(unzip -l $MC | awk '{print $4}' | grep -iE "/BlockSoundSets?\.class|/BlockSetType\.class" | sed 's/.class$//; s#/#.#g'); do echo "#### $c"; javap -cp "$MC" "$c" | grep -iE "copper|iron|public net|static.*create|register|<init>|public [a-z]" | head -30; done
+          echo "#### Properties"; javap -cp "$MC:$NEO" 'net.minecraft.world.level.block.state.BlockBehaviour$Properties' | grep -i sound
+          echo "#### PackGatherer"; javap -cp "$MC:$NEO" 'net.neoforged.neoforge.data.event.PackGatherer' 'net.neoforged.neoforge.data.event.PackGatherer$WithRegistries' 'net.neoforged.neoforge.data.event.PackGatherer$FactoryWithRegistries' 'net.minecraft.data.DataProvider$Factory' 'net.neoforged.neoforge.common.extensions.PackOutputExtension'
+          for c in VanillaItemTagsProvider VanillaBlockTagsProvider BlockItemTagsProvider TagAppender BlockItemTagAppender; do echo "#### $c"; javap -cp "$MC:$NEO" net.minecraft.data.tags.$c | head -20; done
+          echo "#### ItemTags-ish providers in neo"; unzip -l $NEO | awk '{print $4}' | grep -iE "tagsprovider|TagProvider" 
