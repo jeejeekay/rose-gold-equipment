@@ -9,11 +9,11 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '25' }
       - run: |
-          cd neoforge && chmod +x gradlew && ./gradlew -q createMinecraftArtifacts > /dev/null 2>&1; cd ..
-          J=$(find neoforge/build ~/.gradle -name "*.jar" 2>/dev/null | xargs -I{} sh -c 'unzip -l {} 2>/dev/null | grep -q "net/minecraft/data/tags/ItemTagsProvider.class" && echo {}' | head -1)
-          echo "JAR $J"
-          unzip -l $J | grep -E "/SoundType.class|/SoundTypes?.class" | awk '{print $4}'
-          S=$(unzip -l $J | grep -E "/SoundType.class" | awk '{print $4}' | head -1 | sed 's/.class$//; s#/#.#g')
-          javap -cp $J $S | grep -E "COPPER |class|static.*COPPER" | head -5
-          for c in net.minecraft.data.tags.ItemTagsProvider net.minecraft.data.tags.BlockTagsProvider net.minecraft.data.tags.IntrinsicHolderTagsProvider net.minecraft.client.data.models.ModelProvider net.neoforged.neoforge.data.event.GatherDataEvent 'net.neoforged.neoforge.data.event.GatherDataEvent$Client' net.minecraft.data.DataGenerator; do echo "#### $c"; javap -cp "$J:$(find ~/.gradle -name 'neoforge-26.4*universal*.jar' | head -1)" "$c" 2>&1 | grep -vE "^Compiled" | head -40; done
-          echo "#### grep event classes"; unzip -l $(find ~/.gradle -name 'neoforge-26.4*universal*.jar' | head -1) | grep -i "data/event" | awk '{print $4}'
+          cd neoforge && chmod +x gradlew && ./gradlew createMinecraftArtifacts > /tmp/g.txt 2>&1; tail -5 /tmp/g.txt; cd ..
+          M=$(find neoforge/build -name nfrt_artifact_manifest.properties | head -1); cat $M | cut -c1-200
+          NEO=$(find ~/.gradle -name 'neoforge-26.4*universal*.jar' | head -1)
+          for J in $(grep -o '=.*\.jar' $M | tr -d =); do unzip -l $J 2>/dev/null | grep -q "net/minecraft/data/tags/ItemTagsProvider.class" && MC=$J; done
+          echo "MC $MC"
+          unzip -l $MC | awk '{print $4}' | grep -E "/SoundType" 
+          for c in net.minecraft.data.tags.ItemTagsProvider net.minecraft.data.tags.BlockTagsProvider net.minecraft.data.tags.IntrinsicHolderTagsProvider net.minecraft.data.tags.TagsProvider net.minecraft.client.data.models.ModelProvider net.minecraft.data.DataGenerator 'net.minecraft.data.DataProvider$Factory' net.minecraft.data.PackOutput; do echo "#### $c"; javap -cp "$MC:$NEO" "$c" 2>&1 | grep -E "public|protected" | head -25; done
+          echo "#### PackGatherer"; javap -cp "$MC:$NEO" 'net.neoforged.neoforge.data.event.PackGatherer' 'net.neoforged.neoforge.data.event.PackGatherer$WithRegistries' 'net.neoforged.neoforge.data.event.PackGatherer$FactoryWithRegistries'
