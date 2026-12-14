@@ -4,6 +4,16 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with: { ref: wip/port-26.4 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
       - run: |
-          for p in cloth-config modmenu; do echo "## $p"; curl -s "https://api.modrinth.com/v2/project/$p/version?game_versions=%5B%2226.4%22%5D&loaders=%5B%22fabric%22%5D" | python3 -c "import json,sys;[print(v['version_number'],v['game_versions'][-3:]) for v in json.load(sys.stdin)[:3]]"; done
-          echo "## cloth neoforge"; curl -s "https://api.modrinth.com/v2/project/cloth-config/version?game_versions=%5B%2226.4%22%5D&loaders=%5B%22neoforge%22%5D" | python3 -c "import json,sys;[print(v['version_number']) for v in json.load(sys.stdin)[:3]]"
+          cd neoforge && chmod +x gradlew && ./gradlew -q createMinecraftArtifacts > /dev/null 2>&1; cd ..
+          J=$(find neoforge/build ~/.gradle -name "*.jar" 2>/dev/null | xargs -I{} sh -c 'unzip -l {} 2>/dev/null | grep -q "net/minecraft/data/tags/ItemTagsProvider.class" && echo {}' | head -1)
+          echo "JAR $J"
+          unzip -l $J | grep -E "/SoundType.class|/SoundTypes?.class" | awk '{print $4}'
+          S=$(unzip -l $J | grep -E "/SoundType.class" | awk '{print $4}' | head -1 | sed 's/.class$//; s#/#.#g')
+          javap -cp $J $S | grep -E "COPPER |class|static.*COPPER" | head -5
+          for c in net.minecraft.data.tags.ItemTagsProvider net.minecraft.data.tags.BlockTagsProvider net.minecraft.data.tags.IntrinsicHolderTagsProvider net.minecraft.client.data.models.ModelProvider net.neoforged.neoforge.data.event.GatherDataEvent 'net.neoforged.neoforge.data.event.GatherDataEvent$Client' net.minecraft.data.DataGenerator; do echo "#### $c"; javap -cp "$J:$(find ~/.gradle -name 'neoforge-26.4*universal*.jar' | head -1)" "$c" 2>&1 | grep -vE "^Compiled" | head -40; done
+          echo "#### grep event classes"; unzip -l $(find ~/.gradle -name 'neoforge-26.4*universal*.jar' | head -1) | grep -i "data/event" | awk '{print $4}'
