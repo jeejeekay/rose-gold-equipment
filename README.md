@@ -11,5 +11,5 @@ Rose gold tools, armor, blocks and food for Minecraft. By IGoByJake.
 Recipes are in JEI / EMI. Settings: Mods -> Rose Gold Equipment -> Config (Fabric needs Mod Menu + Cloth Config). Restart the game after changing them.
 
 This branch is Minecraft 26.4, on NeoForge and Fabric. Other versions are on the other `mc/*` branches.
-Sister mods: [Wither Rose Gold](https://github.com/jeejeekay/wither-rose-gold), [Deep Rose Gold](https://github.com/jeejeekay/Deep-Rose-Gold-Equipment), [Creaking Rose Gold](https://github.com/jeejeekay/Creaking-Rose-Gold).
+Sister mods: [Wither Rose Gold](https://github.com/jeejeekay/wither-rose-gold), [Deep Rose Gold Equipment](https://github.com/jeejeekay/Deep-Rose-Gold-Equipment), [Creaking Rose Gold Equipment](https://github.com/jeejeekay/Creaking-Rose-Gold).
 Working on the code: [docs/DEVELOPING.md](docs/DEVELOPING.md).
