@@ -4,19 +4,8 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with: { ref: wip/port-26.4 }
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '25' }
       - run: |
-          cd neoforge && chmod +x gradlew && ./gradlew createMinecraftArtifacts > /tmp/g.txt 2>&1; tail -5 /tmp/g.txt; cd ..
-          M=$(find neoforge/build -name nfrt_artifact_manifest.properties | head -1); cat $M | cut -c1-200
-          NEO=$(find ~/.gradle -name 'neoforge-26.4*universal*.jar' | head -1)
-          for J in $(grep -o '=.*\.jar' $M | tr -d =) $(find neoforge/build -name "*.jar"); do unzip -l $J 2>/dev/null | grep -q "net/minecraft/server/MinecraftServer.class" && MC=$J; done
-          echo "MC $MC"; set +e
-          unzip -l $MC | awk '{print $4}' | grep -iE "SoundSet|BlockSetType" | grep -v '\$[0-9]'
-          for c in $(unzip -l $MC | awk '{print $4}' | grep -iE "/BlockSoundSets?\.class|/BlockSetType\.class" | sed 's/.class$//; s#/#.#g'); do echo "#### $c"; javap -cp "$MC" "$c" | grep -iE "copper|iron|public net|static.*create|register|<init>|public [a-z]" | head -30; done
-          echo "#### Properties"; javap -cp "$MC:$NEO" 'net.minecraft.world.level.block.state.BlockBehaviour$Properties' | grep -i sound
-          echo "#### PackGatherer"; javap -cp "$MC:$NEO" 'net.neoforged.neoforge.data.event.PackGatherer' 'net.neoforged.neoforge.data.event.PackGatherer$WithRegistries' 'net.neoforged.neoforge.data.event.PackGatherer$FactoryWithRegistries' 'net.minecraft.data.DataProvider$Factory' 'net.neoforged.neoforge.common.extensions.PackOutputExtension'
-          for c in VanillaItemTagsProvider VanillaBlockTagsProvider BlockItemTagsProvider TagAppender BlockItemTagAppender; do echo "#### $c"; javap -cp "$MC:$NEO" net.minecraft.data.tags.$c | head -20; done
-          echo "#### ItemTags-ish providers in neo"; unzip -l $NEO | awk '{print $4}' | grep -iE "tagsprovider|TagProvider" 
+          echo "## neoforge"; curl -s https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml | grep -o '<version>26\.4[^<]*' | tail -8
+          echo "## fabric-api"; curl -s https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml | grep -o '<version>[^<]*26\.4[^<]*' | tail -6
+          echo "## cloth"; curl -s "https://api.modrinth.com/v2/project/cloth-config/version?game_versions=%5B%2226.4.1%22%5D&loaders=%5B%22fabric%22%5D" | python3 -c "import json,sys;[print(v['version_number'],v['game_versions'][-3:]) for v in json.load(sys.stdin)[:3]]"
+          echo "## modrinth game versions"; curl -s https://api.modrinth.com/v2/tag/game_version | python3 -c "import json,sys;print([v['version'] for v in json.load(sys.stdin) if v['version'].startswith('26.4')])"
